@@ -109,12 +109,14 @@ For every scene or slide, use the following production schema. Do not collapse i
 
 #### D. Implementation notes
 
+- the content relationship, selected composition, dominant element, reading route, and region needs using [visual-layout-motion-library.md](visual-layout-motion-library.md);
+- the project pattern/layout name and student content roles; keep common styling in the project system rather than copying a former lesson's coordinates;
 - source or asset need;
-- PPT fallback when HTML behavior cannot be reproduced cleanly;
+- format-specific implementation: PPTX composition and advance states, HTML interaction when requested, and a static equivalent for behavior the target format cannot support;
 - content or controls that must not be rendered on the student canvas;
 - a QA condition for the initial and final state when the scene reveals an answer.
 
-An HTML scene may contain several reveal states. Record those states instead of pretending each click is a separate content slide. Decide the player-control placement during the visual-direction checkpoint and keep that placement consistent throughout the deck.
+An HTML scene may contain several reveal states. Record those states instead of pretending each click is a separate content slide. Decide the player-control placement during the visual-direction checkpoint and keep that placement consistent throughout the deck. For PPTX, also apply [pptx-layout-production.md](pptx-layout-production.md): select composition and editable objects before authoring, and distinguish content scenes from physical slides used for progressive disclosure.
 
 The outline is allowed to be long. It must carry enough information for later production without reopening the lesson design or asking the instructor to supply missing explanations. Preserve the canonical student wording, reveal order, evidence or visual need, interaction, and a usable note plan. Map each scene to the matching timed section of the detailed script; when the note is essential to the teaching logic, write the actual line in the outline instead of referring vaguely to `개념 설명`.
 
@@ -124,7 +126,7 @@ Do not solve a request for “less clutter on slides” by deleting substance fr
 
 - Put only student-facing titles, questions, evidence labels, and activity instructions on the student canvas.
 - Keep teacher narration, timing cues, answer explanations, classroom-operation notes, and hidden controls out of the student canvas.
-- In PPTX, place teacher material in speaker notes or a clearly separated teacher master. In HTML, place it in a teacher-only view or control area.
+- In PPTX, place requested teacher material in actual speaker notes or a separately requested teacher deliverable, never in the student slide master/layout. In HTML, use a separately requested teacher file/view. Student-only files omit teacher material rather than hiding it.
 - A source may appear on the student canvas when students need it to judge the evidence or when the output requires visible citation. Otherwise keep it in notes or the teacher view.
 - `teacher note`, `source need`, and `timing` fields in the outline are production metadata. Do not render them as student copy.
 - Lesson time, scene number, slide count, page count, progress rail, production label, and core/optional status are production metadata by default. Do not place them at the top, bottom, or side of the lesson canvas merely because they exist in the outline.

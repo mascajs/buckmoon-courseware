@@ -2,6 +2,8 @@
 
 [한국어](#한국어) · [English](#english)
 
+Version: **v1.1** · [변경 이력 / Changelog](CHANGELOG.md) · [v1.1](https://github.com/mascajs/buckmoon-courseware/tree/v1.1)
+
 ## 한국어
 
 BuckMoon Courseware는 수업계획서, 내용 메모, 디자인 참고자료, 기존 교안을 바탕으로 다음 자료를 함께 설계하고 제작하는 Codex 스킬입니다.
@@ -11,6 +13,17 @@ BuckMoon Courseware는 수업계획서, 내용 메모, 디자인 참고자료, �
 - 수업 흐름과 연결되는 학생 활동지
 
 정해진 디자인을 반복하는 PPT 템플릿이 아니라, 수업의 목적과 대상에 맞춰 콘텐츠·레이아웃·시각 요소·애니메이션·활동지를 조율하는 오케스트레이션 스킬입니다. 같은 작업 흐름을 사용하더라도 프로젝트마다 서로 다른 시각 체계를 만들 수 있습니다.
+
+### v1.1에서 달라진 점
+
+- 참고 디자인이 없어도 수업 내용과 대상에 맞는 방향·배치안을 먼저 제안합니다.
+- 비교·순서·관계·부분과 전체·근거·활동에 따른 배치 선택 기준을 PPT와 HTML이 함께 사용합니다.
+- PPT의 테마·슬라이드 마스터·레이아웃·자리표시자와 HTML의 공통 스타일·장면별 구성을 구분해 설계합니다.
+- PPT 제작 지침을 보강했습니다. 편집 가능한 요소, 한국어 글자 맞춤, 노트 분리, 단계별 공개와 실제 마스터 지원 여부를 확인합니다.
+- 긴 제목이나 이미지·데이터 교체 후에도 읽기 쉬운지 검수하도록 했습니다. 같은 배치를 색이나 모션만 바꿔 반복하는 것을 새 구성으로 보지 않습니다.
+- 외부 PPT 스킬과 정통 제작 가이드의 활용 범위·라이선스 주의점을 기록했습니다. 외부 실행 도구와 템플릿은 포함하지 않습니다.
+
+자세한 변경 내용과 적용 범위는 [변경 이력](CHANGELOG.md#v11--2026-10-04)에 있습니다. 기존 말투 보정·상세 스크립트·활동지·로컬 경험 기록 기능은 유지합니다.
 
 ### 주요 기능
 
@@ -38,6 +51,8 @@ buckmoon-courseware/
     ├── script-outline-workflow.md
     ├── worksheet-workflow.md
     ├── visual-layout-motion-library.md
+    ├── pptx-layout-production.md
+    ├── pptx-skill-sources.md
     ├── html-student-deck-qa.md
     └── presenter-tools.md
 ```
@@ -66,7 +81,7 @@ Codex에게 BuckMoon Courseware 스킬을 사용해 달라고 요청하면서 �
 
 - 수업계획서 또는 내용 메모
 - 수업 대상, 수업 시간, 학습 목표
-- 디자인 Markdown, 참고 교안, 색상표, 글꼴, 기관 브랜딩 자료
+- 디자인 Markdown, 참고 교안, 색상표, 글꼴, 기관 브랜딩 자료 — 있는 경우 제공하며 필수는 아닙니다.
 - 필요한 결과 형식: HTML, PPTX, 활동지 또는 여러 형식의 조합
 - 수정하려는 기존 교안이나 활동지
 
@@ -90,6 +105,10 @@ Node가 있으면 `scripts/experience.mjs`로 저장소 조회와 조건별 검�
 
 BuckMoon은 모든 프로젝트에 같은 시각적 특징을 반복하지 않습니다. 디자인 참고자료를 분위기, 마감 방식, 정보 밀도, 시각 문법, 레이아웃 유형, 모션으로 나누어 살펴보고 수업에 맞는 조합을 선택합니다. 하나의 교안 안에서는 일관성을 유지하되, 다른 프로젝트에는 그 내용과 대상에 어울리는 새로운 구성을 사용합니다.
 
+참고 디자인이나 샘플은 필수가 아닙니다. 수업 내용의 비교·순서·관계 등을 보고 배치안을 먼저 제안합니다. `references/visual-layout-motion-library.md`의 공통 기준을 PPTX에서는 테마·마스터·레이아웃으로, HTML에서는 공통 스타일·장면별 구성으로 구현합니다. 교사 설명은 화면 서식과 분리하며, 실제 내용이 들어갔을 때의 가독성과 수정 가능성도 확인합니다.
+
+PPTX 제작은 HTML의 축소 출력으로 다루지 않습니다. `references/pptx-layout-production.md`에서 내용별 레이아웃 선택, 편집 가능한 요소, 한국어 글자 맞춤, 노트 분리와 검수 기준을 다룹니다. 외부 스킬의 제작 도구를 무조건 실행하는 대신 필요한 설계 원칙을 적용합니다. 참고 스킬과 라이선스 판단은 `references/pptx-skill-sources.md`에 있습니다.
+
 ### 필요 환경
 
 - 로컬 스킬을 지원하는 Codex
@@ -106,6 +125,17 @@ BuckMoon은 모든 프로젝트에 같은 시각적 특징을 반복하지 않�
 BuckMoon Courseware is a Codex skill for turning lesson plans, content notes, design references, and existing classroom materials into detailed teaching scripts, coherent PowerPoint or HTML lesson decks, and activity worksheets.
 
 It is an orchestration skill rather than a fixed slide theme. The same workflow can produce PowerPoint or interactive HTML while allowing each project to use a different visual system.
+
+### What's new in v1.1
+
+- Proposes visual directions and compositions from the lesson even without a design sample.
+- Shares content-led layout choices across PPTX and HTML, including comparisons, sequences, relationships, evidence, and activities.
+- Separates PPT themes/masters/layouts/placeholders from HTML shared styles/scene patterns.
+- Adds a dedicated PPT production contract for native editability, Korean text fit, notes, disclosure states, and supported master behavior.
+- Checks realistic replacement content and structural variety rather than counting color or motion changes as new layouts.
+- Records external skill and traditional guide selection with licensing boundaries; their runtimes and templates are not bundled.
+
+See [the changelog](CHANGELOG.md#v11--2026-10-04) for scope and limitations. Existing voice calibration, detailed scripts, worksheets, and local experience workflows are retained.
 
 ### What it helps with
 
@@ -133,6 +163,8 @@ buckmoon-courseware/
     ├── script-outline-workflow.md
     ├── worksheet-workflow.md
     ├── visual-layout-motion-library.md
+    ├── pptx-layout-production.md
+    ├── pptx-skill-sources.md
     ├── html-student-deck-qa.md
     └── presenter-tools.md
 ```
@@ -161,7 +193,7 @@ Ask Codex to use BuckMoon Courseware and provide any materials already available
 
 - lesson plan or content notes;
 - audience, class duration, and learning objective;
-- design Markdown, reference deck, palette, font, or brand material;
+- optional design Markdown, reference deck, palette, font, or brand material;
 - required output format: HTML, PPTX, worksheet, or a combination;
 - an existing deck or worksheet that should be revised.
 
@@ -179,7 +211,11 @@ The optional dependency-free Node helper `scripts/experience.mjs` resolves and s
 
 BuckMoon does not reuse a permanent visual signature. The design reference separates tone, finish, density, visual grammar, layout family, and motion so each lesson can choose an appropriate combination while remaining consistent inside one project.
 
+Design samples are optional. BuckMoon proposes compositions from the lesson's comparisons, sequences, relationships, and student tasks. Shared rules in `references/visual-layout-motion-library.md` map to themes/masters/layouts in PPTX and shared styles/scene patterns in HTML. Teacher support stays separate; realistic content fit and promised template/edit behavior require verification.
+
 ### Requirements
+
+PPTX is a first-class lesson deck, not a reduced HTML export. `references/pptx-layout-production.md` covers content-led composition, editable objects, Korean text fit, notes, advance states, and verification. External skills are optional references, not bundled runtimes; user templates and teaching conditions take precedence. See `references/pptx-skill-sources.md` for source roles and licensing boundaries.
 
 - Codex with support for local skills;
 - the built-in presentation skill when producing PPTX;

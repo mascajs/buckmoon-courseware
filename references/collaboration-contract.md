@@ -62,13 +62,9 @@ Do not generate a full class structure from the topic alone without identifying 
 
 ### No design file or reference
 
-Ask whether the user wants to:
+A reference is optional, not missing work the user must complete. First propose short visual directions and representative compositions from the confirmed audience, content relationships, viewing conditions, and available assets using [visual-layout-motion-library.md](visual-layout-motion-library.md). Explain the differences in reading order, evidence treatment, density, and finish rather than changing only colors. Let the user choose or adjust the proposal.
 
-1. provide a template, reference deck, palette, font, or GetDesign output,
-2. choose among two or three short visual-direction descriptions proposed from the lesson content, or
-3. use a neutral temporary direction for content testing only.
-
-Do not silently use the design of a previous BuckMoon case.
+The user may provide a template, palette, font, reference deck, or GetDesign output, but do not make this the default blocking request. A neutral temporary direction is a content-testing option only when agreed, not an automatic downgrade for missing references. Do not silently use the design of a previous BuckMoon case.
 
 ### Materials exist but are incomplete
 
@@ -119,7 +115,7 @@ Run a human-language pass on slide titles, student copy, transition lines, and s
 
 When the voice profile is new or provisional, include two or three paired examples at this gate: proposed student wording and teacher narration alongside the user's confirmed style evidence. Ask about the pattern, not every line. Record later corrections in the profile so the same mistake is not repeated during full production.
 
-Keep the student canvas separate from teacher material. The canvas contains only student-facing titles, questions, evidence labels, and activity instructions. Put teacher narration, timing cues, answer explanations, source notes, and classroom-operation guidance in speaker notes, a teacher master, or an HTML teacher view.
+Keep the student canvas separate from teacher material. The canvas contains only student-facing titles, questions, evidence labels, and activity instructions. Put requested teacher narration, timing cues, answer explanations, private source notes, and classroom-operation guidance in speaker notes or a separate teacher file/view. A slide master controls student-slide formatting, not teacher narration. Student-only files omit teacher material.
 
 Wait for confirmation before visual production.
 
@@ -130,9 +126,10 @@ Before rendering, describe:
 - the visual concept and why it fits this lesson
 - typography and color roles
 - main composition and motion language
+- representative content-to-composition choices and their reusable layout/style rules
 - what will deliberately differ from previous cases
 
-Then render a small sampler. Wait for approval before full production.
+Then render a bounded sampler when the agreed scope needs visual confirmation. This is agent-produced review material, not a sample the user must prepare. Reuse an applicable approved preview instead of creating another deck just for this gate. Wait for approval before full production unless this checkpoint was explicitly waived.
 
 ### Gate 4: full-deck review
 

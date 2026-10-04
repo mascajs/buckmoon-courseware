@@ -2,12 +2,25 @@
 
 Use this reference when BuckMoon produces an HTML deck for students to watch or operate in class.
 
+## Shared design, HTML implementation
+
+Apply [visual-layout-motion-library.md](visual-layout-motion-library.md) before coding. Select by student task and content relationship, not the number of elements. An existing HTML/PPT sample is optional: propose the project direction and suitable compositions from confirmed lesson conditions when it is missing.
+
+- Encode approved font roles, semantic colors, spacing, safe margins, and stage sizing as shared CSS rules/variables.
+- Implement the chosen compositions as named scene patterns with grid/flow regions. Share recurring content roles without forcing every scene into identical title/body coordinates or card grids. Keep scene content separate from reusable styling.
+- Give a comparison aligned criteria; give a graph room for its actual labels and nearby questions; give an activity usable material and a response example. Do not substitute decorative widgets for teaching evidence.
+- Establish readable settled states before motion. Use motion to reveal or transform the chosen composition, not to mask weak hierarchy. A motion-reduced view may preserve staged disclosure; it must not reveal a quiz's answer early.
+- Keep teacher content out of shared wrappers, CSS pseudo-content, and hidden templates in student-only output. Player/edit controls are outside the lesson content regions, not a reason to style the lesson as an application dashboard.
+- If both formats are requested, preserve teaching content, evidence, and disclosure order while adapting geometry and interaction to each format. Do not create an unrequested counterpart.
+
+At the visual checkpoint, show the selected composition rules and their reasons; do not require the user to upload a design sample. For a substantial deck, inspect representative short/long titles, Korean wrapping, image crops, and evidence labels. If live editing is requested, test a realistic changed sentence as well as the initial text; a shared CSS class alone is not proof that edited content still fits.
+
 ## Student-only mode
 
 If the user requests student-only output:
 
 - render only titles, questions, evidence labels, explanations, and activity directions meant for students;
-- omit teacher narration, tips, timing prompts, classroom-operation notes, private source notes, and answer rationales;
+- omit teacher narration, tips, timing prompts, classroom-operation notes, private source notes, and teacher-only answer rationales; retain approved student-facing explanations and answers in their intended disclosure states;
 - do not hide teacher material in a notes panel, shortcut, metadata drawer, DOM template, or off-screen region;
 - if teacher notes are also requested, create a separate teacher file or presenter view and give students only the stripped file;
 - keep navigation and interaction controls unobtrusive but discoverable;

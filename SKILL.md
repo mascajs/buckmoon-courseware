@@ -77,7 +77,7 @@ Translate supplied templates, GetDesign files, palettes, fonts, brands, websites
 
 Choose visual grammar from the teaching purpose: statement, evidence, comparison, sequence, explanation, activity, reflection, or pause. Vary composition across the sequence while keeping the current deck's typography, color roles, navigation, citations, and recurring motifs coherent.
 
-Read [references/visual-layout-motion-library.md](references/visual-layout-motion-library.md) before choosing a sampler or production layout. It is a selection library, not a checklist to apply all at once.
+Read [references/visual-layout-motion-library.md](references/visual-layout-motion-library.md) before choosing HTML or PPTX compositions. It contains shared content-to-layout decisions and project-system rules; format references handle implementation. When a design reference is absent, propose directions and suitable compositions from the confirmed audience, lesson, and evidence. A user-prepared sample is optional, not a prerequisite. Confirm consequential choices without making the user supply the design solution.
 
 When borrowing from experience, match the student action and evidence type, not just the subject label or palette. Explain why the concept fits this lesson and where the precedent does not apply. Negative design reviews are warnings to inspect, not universal bans or successful templates.
 
@@ -87,8 +87,8 @@ Produce HTML, PPTX, worksheets, teacher materials, or combinations according to 
 
 - For HTML, use [references/html-student-deck-qa.md](references/html-student-deck-qa.md).
 - Add edit mode, fullscreen, or a separate presenter view only when those capabilities are requested or clearly included in the approved scope. Use [references/presenter-tools.md](references/presenter-tools.md) as an optional capability contract.
-- When the user requests a student-only file, do not embed teacher narration, answer explanations, timing prompts, source notes, or hidden teacher panels in it.
-- For PPTX, follow the installed `presentations:Presentations` skill's render-and-verify workflow. Preserve editable text, shapes, tables, and charts whenever the evidence or classroom workflow benefits from later editing.
+- When the user requests a student-only file, do not embed teacher narration, teacher-only answer explanations, timing prompts, private source notes, or hidden teacher panels in it. Retain approved student-facing answers/evidence in their intended disclosure states.
+- For PPTX, read [references/pptx-layout-production.md](references/pptx-layout-production.md) before authoring. Plan content-led composition, native object allocation, notes, and static reading order; use the available presentation skill as the implementation backend, not as the sole design decision-maker. PPTX is an independent classroom deliverable, not a reduced HTML export. In Codex, follow the installed `presentations:Presentations` authoring and render-and-verify requirements. Preserve editable text, tables, charts, and meaningful diagrams; do not promise unsupported animation or flatten a deck to slide images without an explicit fidelity/editability choice.
 
 Use a single-output rule. Keep candidates, renders, receipts, and repairs in a private build directory. Put one canonical file per requested format in the public output location, without `v1`, `v2`, `final-final`, timestamps, or test suffixes unless the user explicitly requests preserved variants.
 
@@ -100,6 +100,7 @@ Inspect the rendered artifact, not only its source. Check:
 - student readability and natural language;
 - separation of student, teacher, and production information;
 - layout variety within the deck and distinctness from other projects;
+- whether the shared design rules were implemented as real reusable layouts/styles, and whether representative content changes preserve readability;
 - evidence accuracy, source use, and chart meaning;
 - overflow, collision, contrast, cropping, and export behavior;
 - every interaction and reveal state, including back navigation and motion-off fallback.
