@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물의 순환</title>
+<link rel="stylesheet" href="deck-runtime.css">
+<style>
+  /* Project tokens: replace for each lesson. The runtime supplies mechanics only. */
+  :root {
+    --bm-paper: #f6f4ee;
+    --bm-ink: #1f2a33;
+    --bm-muted: #5b6770;
+    --bm-accent: #1f6f8b;
+    --bm-rule: #c9d3d8;
+  }
+  .bm-card { background: #fff; border-radius: 16px; padding: 32px 36px; }
+  .bm-answer { color: var(--bm-accent); font-weight: 700; }
+  .chart { width: 100%; }
+  .chart text { font: 500 24px var(--bm-font-body); fill: var(--bm-muted); }
+</style>
+</head>
+<body>
+<main class="bm-deck" data-deck-id="starter-water-cycle">
+
+  <!-- statement -->
+  <section class="bm-scene" id="open" data-layout="statement">
+    <h1>물의 순환</h1>
+    <p class="bm-label">증발 · 응결 · 강수 · 흐름</p>
+  </section>
+
+  <!-- define: term, plain explanation, concrete example -->
+  <section class="bm-scene" id="evaporation" data-layout="define">
+    <h2>증발</h2>
+    <div class="bm-cols">
+      <p>물이 열을 받아 눈에 보이지 않는 수증기가 되어 공기 속으로 올라가는 일입니다.</p>
+      <div class="bm-card" data-step="1" data-motion="rise">
+        <p class="bm-label">예시</p>
+        <p>햇볕 아래 널어 둔 빨래가 마르는 것</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- compare: aligned criteria, revealed one column at a time -->
+  <section class="bm-scene" id="compare" data-layout="compare">
+    <h2>증발과 끓음</h2>
+    <div class="bm-cols" style="--cols: 2">
+      <div data-step="1" data-motion="rise">
+        <p class="bm-label">증발</p>
+        <p>물 표면에서 일어납니다.</p>
+        <p>어떤 온도에서도 일어납니다.</p>
+      </div>
+      <div data-step="2" data-motion="rise">
+        <p class="bm-label">끓음</p>
+        <p>물 속 전체에서 일어납니다.</p>
+        <p>끓는점에 이르러야 일어납니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- sequence: steps assembled in reading order -->
+  <section class="bm-scene" id="cycle" data-layout="sequence">
+    <h2>순환 단계</h2>
+    <ol class="bm-steps" style="--cols: 4">
+      <li data-step="1" data-motion="from-left">증발<br><span class="bm-label">바다와 땅의 물이 수증기가 됩니다</span></li>
+      <li data-step="2" data-motion="from-left">응결<br><span class="bm-label">높은 곳에서 식어 구름이 됩니다</span></li>
+      <li data-step="3" data-motion="from-left">강수<br><span class="bm-label">비나 눈이 되어 내립니다</span></li>
+      <li data-step="4" data-motion="from-left">흐름<br><span class="bm-label">강과 지하수를 따라 바다로 갑니다</span></li>
+    </ol>
+  </section>
+
+  <!-- evidence: dominant chart, traced line, then focus on one point -->
+  <section class="bm-scene" id="rain" data-layout="evidence">
+    <h2>월별 강수량</h2>
+    <div class="bm-cols">
+      <figure>
+        <svg class="chart" viewBox="0 0 900 420" role="img" aria-label="서울의 월별 강수량 예시 그래프. 7월에 가장 많습니다.">
+          <line x1="60" y1="360" x2="880" y2="360" stroke="#c9d3d8" stroke-width="2"/>
+          <g data-step="1" data-motion="draw">
+            <polyline pathLength="1" fill="none" stroke="#1f6f8b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"
+              points="80,340 150,335 220,325 290,300 360,285 430,215 500,60 570,120 640,250 710,320 780,325 850,340"/>
+          </g>
+          <circle data-step="2" data-focus="2" cx="500" cy="60" r="14" fill="#1f6f8b"/>
+          <text x="80" y="400">1월</text><text x="480" y="400">7월</text><text x="810" y="400">12월</text>
+        </svg>
+        <figcaption class="bm-source">수업용 예시 자료(실측값 아님)</figcaption>
+      </figure>
+      <p data-step="2" data-focus="2">7월에 비가 가장 많이 내립니다.</p>
+    </div>
+  </section>
+
+  <!-- quiz: question first, answer replaces the hint -->
+  <section class="bm-scene" id="quiz" data-layout="split">
+    <h2>확인 질문</h2>
+    <div class="bm-cols">
+      <p>빨래가 마르는 것은 순환의 어느 단계일까요?</p>
+      <div class="bm-card bm-swap">
+        <p data-step-out="1" class="bm-label">생각해 보고 짝과 이야기해 보세요.</p>
+        <p data-step="1" data-motion="grow" class="bm-answer">증발</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- activity: action, usable material, response example -->
+  <section class="bm-scene" id="activity" data-layout="activity">
+    <h2>활동: 우리 동네 물의 길</h2>
+    <div class="bm-cols">
+      <ol>
+        <li>학교 주변에서 물이 모이는 곳을 두 군데 고릅니다.</li>
+        <li>그 물이 어디서 와서 어디로 가는지 화살표로 잇습니다.</li>
+      </ol>
+      <div class="bm-card" data-step="1" data-motion="rise">
+        <p class="bm-label">기록 예시</p>
+        <p>운동장 물웅덩이 → 증발 → 구름</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="deck-runtime.js"></script>
+</body>
+</html>

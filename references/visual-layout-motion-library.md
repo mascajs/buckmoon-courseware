@@ -132,7 +132,7 @@ Motion rules:
 
 ### Format-specific expression
 
-- In HTML, use progressive states, stacked layers, direct manipulation, or stateful charts. Keep keyboard and visible-control behavior equivalent.
+- In HTML, use progressive states, stacked layers, direct manipulation, or stateful charts. Keep keyboard and visible-control behavior equivalent. The runtime's `data-step`, `data-motion`, `data-step-out`, and `data-focus` attributes cover Reveal, Assemble, Trace, Transform, and Focus ([html-deck-runtime.md](html-deck-runtime.md)).
 - Keep interactive targets comfortably selectable on touch or trackpad, expose focus visibly, and never hide an essential action behind hover alone.
 - In PPTX, use editable builds, Morph-compatible duplicate slides, or simple entrance/emphasis effects. Provide a non-animated reading path when export or compatibility may remove effects.
 - When one format cannot reproduce an effect faithfully, preserve the teaching sequence rather than imitating the exact animation.

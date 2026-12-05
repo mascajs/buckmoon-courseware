@@ -1,6 +1,6 @@
 ---
 name: buckmoon-courseware
-description: Collaboratively turn lesson plans, content notes, reference materials, and design inputs into detailed teaching scripts, student-facing PowerPoint or HTML lesson decks, and activity worksheets. Use for new courseware or revisions that need content interpretation, natural Korean, project-specific visual direction, interaction, animation, and classroom QA rather than unattended slide generation.
+description: Collaboratively turn lesson plans, content notes, reference materials, and design inputs into detailed teaching scripts, student-facing PowerPoint or HTML lesson decks, activity worksheets, and course websites (built with Hallmark and polished with Unslop when installed). Use for new courseware or revisions that need content interpretation, natural Korean, project-specific visual direction, interaction, animation, and classroom QA rather than unattended slide generation.
 ---
 
 # BuckMoon Courseware
@@ -53,7 +53,7 @@ Before drafting substantial Korean copy, look for the user's own narration, slid
 
 Include the resolved store's relevant confirmed voice examples before asking for new ones. Keep provisional inferences and project-only preferences distinguishable from durable user preferences.
 
-Use the installed `humanize-text` skill only after the facts and voice profile are stable. Diagnose the exact AI-like phrase before rewriting it. Preserve evidence, numbers, quotations, and technical terms. Reject a humanizer edit when it conflicts with the confirmed user voice. Run the language pass again on the rendered student copy.
+Run the bundled `humanize-text` pass in [references/humanize-text.md](references/humanize-text.md) only after the facts and voice profile are stable. Diagnose the exact AI-like phrase before rewriting it. Preserve evidence, numbers, quotations, and technical terms. Reject a humanizer edit when it conflicts with the confirmed user voice. Run the language pass again on the rendered student copy.
 
 ### 3. Build the production packet
 
@@ -83,12 +83,13 @@ When borrowing from experience, match the student action and evidence type, not 
 
 ### 5. Build only the requested formats
 
-Produce HTML, PPTX, worksheets, teacher materials, or combinations according to the approved deliverables.
+Produce HTML, PPTX, worksheets, teacher materials, websites, or combinations according to the approved deliverables.
 
-- For HTML, use [references/html-student-deck-qa.md](references/html-student-deck-qa.md).
-- Add edit mode, fullscreen, or a separate presenter view only when those capabilities are requested or clearly included in the approved scope. Use [references/presenter-tools.md](references/presenter-tools.md) as an optional capability contract.
+- For an HTML lesson deck, build on the runtime in `assets/html-deck/` with [references/html-deck-runtime.md](references/html-deck-runtime.md), then verify with [references/html-student-deck-qa.md](references/html-student-deck-qa.md). Use the same layout names as the PPTX outline. Every HTML deck includes the typo-edit mode; deliver it as one inlined file.
+- Add a separate presenter view, teacher notes window, or editing beyond typo fixes only when requested or clearly included in the approved scope. Use [references/presenter-tools.md](references/presenter-tools.md) as an optional capability contract.
+- For a website (course introduction, enrollment or event page, showcase), do not design it inside BuckMoon: prepare the content, then use Hallmark to pick a theme and build, and Unslop to polish, following [references/website-hallmark-unslop.md](references/website-hallmark-unslop.md). Both work in Codex and Claude Code when installed.
 - When the user requests a student-only file, do not embed teacher narration, teacher-only answer explanations, timing prompts, private source notes, or hidden teacher panels in it. Retain approved student-facing answers/evidence in their intended disclosure states.
-- For PPTX, read [references/pptx-layout-production.md](references/pptx-layout-production.md) before authoring. Plan content-led composition, native object allocation, notes, and static reading order; use the available presentation skill as the implementation backend, not as the sole design decision-maker. PPTX is an independent classroom deliverable, not a reduced HTML export. In Codex, follow the installed `presentations:Presentations` authoring and render-and-verify requirements. Preserve editable text, tables, charts, and meaningful diagrams; do not promise unsupported animation or flatten a deck to slide images without an explicit fidelity/editability choice.
+- For PPTX, read [references/pptx-layout-production.md](references/pptx-layout-production.md) before authoring. Plan content-led composition, native object allocation, notes, and static reading order; use the available presentation skill as the implementation backend, not as the sole design decision-maker. PPTX is an independent classroom deliverable, not a reduced HTML export. In Codex, follow the installed `presentations:Presentations` authoring and render-and-verify requirements; in Claude Code, use the installed `pptx` skill the same way. Preserve editable text, tables, charts, and meaningful diagrams; do not promise unsupported animation or flatten a deck to slide images without an explicit fidelity/editability choice.
 
 Use a single-output rule. Keep candidates, renders, receipts, and repairs in a private build directory. Put one canonical file per requested format in the public output location, without `v1`, `v2`, `final-final`, timestamps, or test suffixes unless the user explicitly requests preserved variants.
 

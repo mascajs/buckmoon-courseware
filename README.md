@@ -37,24 +37,35 @@ BuckMoon Courseware는 수업계획서, 내용 메모, 디자인 참고자료, �
 - 설명, 비교, 활동, 질문 등 장면의 목적에 맞춰 레이아웃과 모션을 선택합니다.
 - 슬라이드 렌더링, 인터랙션, 단계별 공개, 정적 화면 대체 상태를 확인합니다.
 - 작업 중간 파일은 분리하고 최종 결과물은 형식별로 하나만 남깁니다.
+- HTML 교안은 공통 실행 파일(`assets/html-deck/`) 위에 만듭니다. 장면 전환, 단계별 공개, 애니메이션 속성, PPT와 같은 이름의 레이아웃 골격이 들어 있고, **오타 정도를 바로 고치는 수정 모드가 기본으로 포함**됩니다.
+- 강의 소개·모집 안내 같은 웹사이트는 Hallmark 템플릿으로 만들고 Unslop으로 다듬습니다. 두 스킬이 설치되어 있으면 Codex와 Claude Code 모두에서 사용합니다.
 
 ### 스킬 구성
 
 ```text
 buckmoon-courseware/
 ├── SKILL.md
-├── scripts/experience.mjs
+├── assets/html-deck/
+│   ├── deck-runtime.css
+│   ├── deck-runtime.js
+│   └── starter.html
+├── scripts/
+│   ├── experience.mjs
+│   └── inline-deck.mjs
 └── references/
     ├── collaboration-contract.md
     ├── experience-workflow.md
     ├── voice-calibration.md
+    ├── humanize-text.md
     ├── script-outline-workflow.md
     ├── worksheet-workflow.md
     ├── visual-layout-motion-library.md
     ├── pptx-layout-production.md
     ├── pptx-skill-sources.md
+    ├── html-deck-runtime.md
     ├── html-student-deck-qa.md
-    └── presenter-tools.md
+    ├── presenter-tools.md
+    └── website-hallmark-unslop.md
 ```
 
 `SKILL.md`에는 전체 작업 흐름이 들어 있습니다. 세부 작업이 필요할 때만 `references/` 안의 해당 문서를 불러와 사용합니다.
@@ -73,7 +84,16 @@ Windows의 기본 위치는 보통 다음과 같습니다.
 %USERPROFILE%\.codex\skills\buckmoon-courseware\SKILL.md
 ```
 
-스킬 목록에 바로 나타나지 않으면 Codex를 다시 시작하거나 새로고침합니다.
+스킬 목록에 바로 나타나지 않으면 Codex를 다시 시작하거나 새로고침합니다. Codex는 `~/.agents/skills/`도 읽으므로 그 위치에 두어도 됩니다.
+
+Claude Code에서는 같은 폴더를 `~/.claude/skills/buckmoon-courseware/`에 두거나 링크합니다.
+
+웹사이트 제작까지 쓰려면 다음 두 스킬을 함께 설치합니다.
+
+| | Codex | Claude Code |
+|---|---|---|
+| Hallmark | `npx skills add nutlope/hallmark -g --agent codex` | `/plugin marketplace add nutlope/hallmark` → `/plugin install hallmark@hallmark` |
+| Unslop | `$skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop` | `claude plugin install unslop --marketplace heydamir/unslop` |
 
 ### 사용 방법
 
@@ -82,7 +102,7 @@ Codex에게 BuckMoon Courseware 스킬을 사용해 달라고 요청하면서 �
 - 수업계획서 또는 내용 메모
 - 수업 대상, 수업 시간, 학습 목표
 - 디자인 Markdown, 참고 교안, 색상표, 글꼴, 기관 브랜딩 자료 — 있는 경우 제공하며 필수는 아닙니다.
-- 필요한 결과 형식: HTML, PPTX, 활동지 또는 여러 형식의 조합
+- 필요한 결과 형식: HTML, PPTX, 활동지, 웹사이트 또는 여러 형식의 조합
 - 수정하려는 기존 교안이나 활동지
 
 기본 작업 방식은 협업형입니다. 먼저 제공된 자료를 확인하고, 결과를 실제로 바꿀 수 있는 질문만 사용자에게 묻습니다. 내용과 디자인 방향을 적절한 시점에 확인한 뒤 제작과 검수를 진행합니다.
@@ -111,10 +131,11 @@ PPTX 제작은 HTML의 축소 출력으로 다루지 않습니다. `references/p
 
 ### 필요 환경
 
-- 로컬 스킬을 지원하는 Codex
-- PPTX 제작 시 Codex의 프레젠테이션 제작 기능
-- 인터랙티브 HTML 제작 시 사용할 수 있는 브라우저 또는 HTML 제작 환경
-- 자연스러운 한국어 학생용 문장과 교강사 스크립트를 위한 `humanize-text` 스킬 권장
+- 로컬 스킬을 지원하는 Codex 또는 Claude Code
+- PPTX 제작 시 Codex의 프레젠테이션 제작 기능 또는 Claude Code의 `pptx` 스킬
+- HTML 교안 확인용 브라우저. 단일 파일로 합칠 때 Node 18 이상
+- 웹사이트 제작 시 Hallmark와 Unslop. 렌더 검사에는 Node 18 이상, `puppeteer-core`, Chrome
+- 한국어 문장 점검(`humanize-text`)은 `references/humanize-text.md`에 포함되어 있어 별도 설치가 필요 없습니다.
 
 외부 글꼴, 이미지, 템플릿, 생성형 미디어에는 각 자료의 라이선스와 사용 조건이 별도로 적용됩니다.
 
@@ -148,25 +169,36 @@ See [the changelog](CHANGELOG.md#v11--2026-10-04) for scope and limitations. Exi
 - adapts supplied fonts, palettes, templates, and design references;
 - selects layouts and motion according to the teaching purpose;
 - checks rendered slides, interactions, reveal states, and static fallbacks;
-- keeps public deliverables free of numbered candidate versions.
+- keeps public deliverables free of numbered candidate versions;
+- builds HTML decks on a shared runtime (`assets/html-deck/`) with scene navigation, staged reveals, motion attributes, layout skeletons named like the PPTX layouts, and a **built-in typo-edit mode**;
+- routes websites (course introductions, enrollment or event pages) to a Hallmark template and an Unslop polish pass, in Codex or Claude Code.
 
 ### Skill structure
 
 ```text
 buckmoon-courseware/
 ├── SKILL.md
-├── scripts/experience.mjs
+├── assets/html-deck/
+│   ├── deck-runtime.css
+│   ├── deck-runtime.js
+│   └── starter.html
+├── scripts/
+│   ├── experience.mjs
+│   └── inline-deck.mjs
 └── references/
     ├── collaboration-contract.md
     ├── experience-workflow.md
     ├── voice-calibration.md
+    ├── humanize-text.md
     ├── script-outline-workflow.md
     ├── worksheet-workflow.md
     ├── visual-layout-motion-library.md
     ├── pptx-layout-production.md
     ├── pptx-skill-sources.md
+    ├── html-deck-runtime.md
     ├── html-student-deck-qa.md
-    └── presenter-tools.md
+    ├── presenter-tools.md
+    └── website-hallmark-unslop.md
 ```
 
 `SKILL.md` contains the shared workflow and routes to the relevant reference only when that part of the task is needed.
@@ -185,7 +217,11 @@ On Windows, the default location is usually:
 %USERPROFILE%\.codex\skills\buckmoon-courseware\SKILL.md
 ```
 
-Restart or refresh Codex after installation if the skill does not appear immediately.
+Restart or refresh Codex after installation if the skill does not appear immediately. Codex also reads `~/.agents/skills/`.
+
+For Claude Code, place or link the same folder at `~/.claude/skills/buckmoon-courseware/`.
+
+For websites, also install Hallmark (`npx skills add nutlope/hallmark -g --agent codex`, or the `nutlope/hallmark` plugin in Claude Code) and Unslop (`$skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop`, or `claude plugin install unslop --marketplace heydamir/unslop`).
 
 ### Typical use
 
@@ -194,7 +230,7 @@ Ask Codex to use BuckMoon Courseware and provide any materials already available
 - lesson plan or content notes;
 - audience, class duration, and learning objective;
 - optional design Markdown, reference deck, palette, font, or brand material;
-- required output format: HTML, PPTX, worksheet, or a combination;
+- required output format: HTML, PPTX, worksheet, website, or a combination;
 - an existing deck or worksheet that should be revised.
 
 The default workflow is collaborative. It inspects the inputs, asks only questions that would materially change the result, confirms the content and visual direction at an appropriate checkpoint, and then builds and verifies the requested artifacts.
@@ -217,10 +253,11 @@ Design samples are optional. BuckMoon proposes compositions from the lesson's co
 
 PPTX is a first-class lesson deck, not a reduced HTML export. `references/pptx-layout-production.md` covers content-led composition, editable objects, Korean text fit, notes, advance states, and verification. External skills are optional references, not bundled runtimes; user templates and teaching conditions take precedence. See `references/pptx-skill-sources.md` for source roles and licensing boundaries.
 
-- Codex with support for local skills;
-- the built-in presentation skill when producing PPTX;
-- an available browser or HTML toolchain when producing interactive HTML;
-- `humanize-text` is recommended for natural Korean student copy and teacher narration.
+- Codex or Claude Code with support for local skills;
+- the Codex presentation skill or the Claude Code `pptx` skill when producing PPTX;
+- a browser to check HTML decks, and Node 18+ to inline them into one file;
+- Hallmark and Unslop for websites; their render checks need Node 18+, `puppeteer-core`, and Chrome;
+- The `humanize-text` language pass is bundled in `references/humanize-text.md`; no separate install is needed.
 
 External fonts, images, templates, and generated media remain subject to their own licenses and usage permissions.
 

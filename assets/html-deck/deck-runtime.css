@@ -1,0 +1,263 @@
+/* BuckMoon HTML deck runtime — mechanics only.
+   Stage scaling, scene states, layout skeletons, reveal motion, typo-edit mode.
+   Project look (colors, fonts, motif) belongs in the deck's own token block. */
+
+:root {
+  /* Stage: reference size, scaled to the viewport by deck-runtime.js */
+  --bm-stage-w: 1920px;
+  --bm-stage-h: 1080px;
+  --bm-pad-x: 120px;
+  --bm-pad-y: 96px;
+  --bm-gap: 48px;
+
+  /* Neutral defaults. Override these in the project's token block. */
+  --bm-paper: #ffffff;
+  --bm-ink: #1d1d1f;
+  --bm-muted: #5f6368;
+  --bm-accent: #2b59c3;
+  --bm-rule: #d9dce1;
+  --bm-backdrop: #111214;
+  --bm-font-body: "Pretendard", "Pretendard Variable", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --bm-font-title: var(--bm-font-body);
+  --bm-title-size: 72px;
+  --bm-body-size: 34px;
+  --bm-label-size: 26px;
+
+  /* Motion */
+  --bm-dur: 420ms;
+  --bm-ease: cubic-bezier(.2, .7, .2, 1);
+  --bm-rise: 28px;
+}
+
+html, body { margin: 0; }
+html { overflow-x: clip; }
+body {
+  overflow-x: clip;
+  background: var(--bm-paper);
+  color: var(--bm-ink);
+  font-family: var(--bm-font-body);
+  font-size: var(--bm-body-size);
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Without JS: scenes read top to bottom ---------- */
+.bm-scene {
+  box-sizing: border-box;
+  position: relative;
+  min-height: var(--bm-stage-h);
+  padding: var(--bm-pad-y) var(--bm-pad-x);
+  /* Fixed rule: content sits on the vertical center of the scene */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--bm-gap);
+  background: var(--bm-paper);
+}
+.bm-scene > * { min-width: 0; }
+
+.bm-scene h1, .bm-scene h2 {
+  margin: 0;
+  font-family: var(--bm-font-title);
+  font-size: var(--bm-title-size);
+  line-height: 1.2;
+  font-weight: 700;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.bm-scene p, .bm-scene ul, .bm-scene ol, .bm-scene figure { margin: 0; }
+.bm-scene img, .bm-scene svg, .bm-scene video { max-width: 100%; height: auto; display: block; }
+
+/* ---------- With JS: one stage, scaled ---------- */
+html.bm-js, html.bm-js body { height: 100%; overflow: hidden; background: var(--bm-backdrop); }
+html.bm-js .bm-deck {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: var(--bm-stage-w);
+  height: var(--bm-stage-h);
+  transform: translate(-50%, -50%) scale(var(--bm-scale, 1));
+  transform-origin: center center;
+  background: var(--bm-paper);
+  overflow: hidden;
+}
+html.bm-js .bm-scene {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--bm-dur) var(--bm-ease), visibility 0s linear var(--bm-dur);
+}
+html.bm-js .bm-scene.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--bm-dur) var(--bm-ease), visibility 0s;
+}
+
+/* ---------- Layout skeletons (same names as the PPTX layouts) ---------- */
+.bm-cols {
+  display: grid;
+  gap: var(--bm-gap);
+  align-items: center;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+}
+[data-layout="statement"] { align-items: center; text-align: center; }
+[data-layout="statement"] h1, [data-layout="statement"] h2 { --bm-title-size: 96px; max-width: 18ch; }
+
+[data-layout="define"] .bm-cols { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+
+[data-layout="evidence"] .bm-cols { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+
+[data-layout="compare"] .bm-cols { align-items: stretch; }
+[data-layout="compare"] .bm-cols > * { border-top: 4px solid var(--bm-rule); padding-top: 24px; }
+
+[data-layout="sequence"] .bm-steps {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  counter-reset: bm-step;
+}
+[data-layout="sequence"] .bm-steps > li { counter-increment: bm-step; border-top: 4px solid var(--bm-rule); padding-top: 20px; }
+[data-layout="sequence"] .bm-steps > li::before {
+  content: counter(bm-step);
+  display: block;
+  font-weight: 700;
+  color: var(--bm-accent);
+  margin-bottom: 8px;
+}
+
+[data-layout="number"] { align-items: flex-start; }
+[data-layout="number"] .bm-big { font-size: 220px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+
+[data-layout="activity"] .bm-cols { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; }
+
+[data-layout="split"] .bm-cols { grid-template-columns: minmax(0, var(--left, 7fr)) minmax(0, var(--right, 5fr)); }
+
+[data-layout="pause"] { align-items: center; text-align: center; }
+
+.bm-label { font-size: var(--bm-label-size); color: var(--bm-muted); }
+.bm-source { font-size: 20px; color: var(--bm-muted); }
+
+/* ---------- Reveal steps and motion (transform/opacity only) ---------- */
+html.bm-js [data-step]:not(.is-shown) {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--bm-dur) var(--bm-ease), transform var(--bm-dur) var(--bm-ease), visibility 0s linear var(--bm-dur);
+}
+html.bm-js [data-step].is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity var(--bm-dur) var(--bm-ease), transform var(--bm-dur) var(--bm-ease), visibility 0s;
+}
+html.bm-js [data-step][data-motion="rise"]:not(.is-shown) { transform: translateY(var(--bm-rise)); }
+html.bm-js [data-step][data-motion="from-left"]:not(.is-shown) { transform: translateX(calc(var(--bm-rise) * -1.5)); }
+html.bm-js [data-step][data-motion="grow"]:not(.is-shown) { transform: scale(.92); }
+
+/* wipe: reveal left to right (a line, a bar, a highlighted phrase) */
+html.bm-js [data-step][data-motion="wipe"] { transition-property: opacity, clip-path, visibility; }
+html.bm-js [data-step][data-motion="wipe"]:not(.is-shown) { clip-path: inset(0 100% 0 0); opacity: 1; }
+html.bm-js [data-step][data-motion="wipe"].is-shown { clip-path: inset(0 0 0 0); }
+
+/* draw: SVG strokes trace in reading order. Give paths pathLength="1". */
+html.bm-js [data-step][data-motion="draw"] { opacity: 1; visibility: visible; }
+html.bm-js [data-step][data-motion="draw"] :is(path, line, polyline, circle, rect) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset calc(var(--bm-dur) * 2.2) var(--bm-ease);
+}
+html.bm-js [data-step][data-motion="draw"].is-shown :is(path, line, polyline, circle, rect) { stroke-dashoffset: 0; }
+
+/* replace: data-step-out hides an element at that step (one state becomes another) */
+html.bm-js .is-gone {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity var(--bm-dur) var(--bm-ease), visibility 0s linear var(--bm-dur) !important;
+}
+
+/* swap: the hint and the answer share one place, so the answer does not jump */
+.bm-swap { display: grid; align-items: center; }
+.bm-swap > * { grid-area: 1 / 1; }
+
+/* focus: at a data-focus step, everything else in the scene dims */
+html.bm-js .bm-scene.is-focusing [data-step].is-shown:not(.is-focus),
+html.bm-js .bm-scene.is-focusing .bm-dimmable:not(.is-focus) { opacity: .28; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.bm-js *, html.bm-js *::before, html.bm-js *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Controls (outside the lesson content) ---------- */
+.bm-controls {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(20, 21, 24, .78);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.bm-controls.is-visible, .bm-controls:focus-within, html.bm-editing .bm-controls { opacity: 1; }
+.bm-controls button {
+  font: 600 14px/1 var(--bm-font-body);
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 7px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.bm-controls button:hover { background: rgba(255, 255, 255, .12); }
+.bm-controls button:focus-visible, .bm-edit-bar button:focus-visible { outline: 3px solid #ffd24a; outline-offset: 2px; }
+.bm-controls button[aria-pressed="true"] { background: #ffd24a; color: #111; border-color: #ffd24a; }
+
+/* ---------- Typo-edit mode ---------- */
+.bm-edit-bar {
+  position: fixed;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 16px;
+  border-radius: 10px;
+  background: #ffd24a;
+  color: #111;
+  font: 500 15px/1.3 var(--bm-font-body);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+}
+html.bm-editing .bm-edit-bar { display: flex; }
+.bm-edit-bar button {
+  font: 600 14px/1 var(--bm-font-body);
+  color: #111;
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid rgba(0, 0, 0, .2);
+  border-radius: 7px;
+  padding: 8px 11px;
+  cursor: pointer;
+}
+html.bm-editing [data-bm-editable] { outline: 2px dashed rgba(255, 170, 0, .55); outline-offset: 6px; cursor: text; }
+html.bm-editing [data-bm-editable]:focus { outline: 3px solid #ffaa00; background: rgba(255, 210, 74, .12); }
+
+@media print {
+  .bm-controls, .bm-edit-bar { display: none !important; }
+  html.bm-js, html.bm-js body { height: auto; overflow: visible; background: #fff; }
+  html.bm-js .bm-deck { position: static; transform: none; width: auto; height: auto; }
+  html.bm-js .bm-scene { position: relative; opacity: 1; visibility: visible; height: auto; min-height: 0; break-after: page; }
+  html.bm-js [data-step] { opacity: 1 !important; visibility: visible !important; transform: none !important; clip-path: none !important; }
+}

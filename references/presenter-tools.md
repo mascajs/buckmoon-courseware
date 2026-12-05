@@ -1,6 +1,6 @@
 # Optional presenter capabilities for HTML decks
 
-Use this reference only when the approved deliverables include presenter controls, live text editing, a separate teacher view, or export of an edited HTML copy. A classroom HTML deck does not need all of these features by default.
+Every HTML deck already includes navigation, fullscreen, and typo-edit mode with edited-copy export from the shared runtime ([html-deck-runtime.md](html-deck-runtime.md)). Use this reference only when the approved deliverables need more: a separate teacher view, editing beyond text, asset adjustment, or motion control.
 
 Implement the selected capabilities against the current deck's own structure. Do not force a previous project's selectors, dimensions, keyboard shortcuts, or storage scheme onto a new deck.
 
@@ -10,7 +10,7 @@ Choose only the capabilities the user needs:
 
 - **Presentation navigation** — previous, next, reveal, restart, and optional fullscreen.
 - **Teacher view** — notes, expected responses, misconceptions, and timing in a separate window or separate teacher file.
-- **Live copy editing** — editable student text with undo, reset, and an explicit save/export action.
+- **Live copy editing** — already provided as the runtime's typo-edit mode; extend it only for richer editing such as formatting or adding items.
 - **Asset adjustment** — replace or reposition an image only when classroom use genuinely needs it.
 - **Motion control** — pause, reduce, replay, or jump to a stable final state.
 

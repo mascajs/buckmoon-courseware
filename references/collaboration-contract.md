@@ -111,7 +111,7 @@ Show:
 - added content and its evidence needs
 - timing or classroom-operation concerns
 
-Run a human-language pass on slide titles, student copy, transition lines, and spoken narration. Apply the confirmed user voice profile before the generic `humanize-text` pass. Preserve technical terms and evidence while removing stiff report language, empty slogans, repeated AI sentence patterns, translated sentence order, and fragments whose subject or premise exists only in the writer's head.
+Run a human-language pass on slide titles, student copy, transition lines, and spoken narration. Apply the confirmed user voice profile before the bundled [`humanize-text`](humanize-text.md) pass. Preserve technical terms and evidence while removing stiff report language, empty slogans, repeated AI sentence patterns, translated sentence order, and fragments whose subject or premise exists only in the writer's head.
 
 When the voice profile is new or provisional, include two or three paired examples at this gate: proposed student wording and teacher narration alongside the user's confirmed style evidence. Ask about the pattern, not every line. Record later corrections in the profile so the same mistake is not repeated during full production.
 

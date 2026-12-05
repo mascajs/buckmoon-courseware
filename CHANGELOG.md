@@ -1,5 +1,43 @@
 # Changelog / 변경 이력
 
+## v1.2 — 2026-12-05
+
+기준: 직전 main 커밋 `7f64e6a`(v1.1).
+
+### 한국어
+
+이번 버전은 **HTML 교안 공통 실행 파일과 오타 수정 모드, 웹사이트 제작 경로, 한국어 문장 다듬기 단계**를 추가합니다.
+
+| 영역 | 변경 내용 |
+|---|---|
+| HTML 교안 실행 파일 | `assets/html-deck/`에 `deck-runtime.css`·`deck-runtime.js`·`starter.html`을 추가했습니다. 1920×1080 화면 맞춤, 장면 넘김·뒤로 가기, URL 위치, 전체화면, 인쇄 시 전체 펼침을 외부 라이브러리 없이 처리합니다. |
+| PPT와 같은 레이아웃 이름 | `statement`, `define`, `evidence`, `compare`, `sequence`, `number`, `activity`, `split`, `pause`를 HTML `data-layout`과 PPTX 레이아웃 이름에 함께 씁니다. 모든 장면은 세로 가운데 배치가 기본입니다. |
+| 애니메이션 속성 | `data-step`, `data-motion`(rise·from-left·grow·wipe·draw), `data-step-out`과 `.bm-swap`, `data-focus`를 모션 기준과 짝지었습니다. 공개 전 정답은 화면·화면 읽기 프로그램 양쪽에서 숨기고, 모션 줄이기 설정을 따릅니다. |
+| 오타 수정 모드 (기본 포함) | `수정` 버튼이나 `E` 키로 화면 글자를 바로 고칩니다. 브라우저에 저장되고, `수정본 내려받기`로 고친 내용이 들어간 파일을 받으며, `원래대로`로 되돌립니다. |
+| 배포 | `scripts/inline-deck.mjs`가 실행 파일을 HTML 한 파일로 합칩니다. |
+| 웹사이트 제작 | `references/website-hallmark-unslop.md`를 추가했습니다. 내용 정리(BuckMoon) → Hallmark 테마 선택·제작 → Unslop 다듬기 → 검사 순서이며, 한글 글꼴·줄바꿈 보완은 BuckMoon이 맡습니다. Codex와 Claude Code 설치·호출 방법을 함께 적었습니다. |
+| 한국어 문장 다듬기 | 없던 `humanize-text` 단계를 `references/humanize-text.md`로 스킬 안에 넣고, 관련 문서의 참조를 이 파일로 바꿨습니다. |
+| 문서 정리 | `SKILL.md`, HTML 검수, 발표자 도구, 레이아웃·PPT 문서, README 한국어·영어 설명을 갱신했습니다. |
+
+#### 적용 범위와 한계
+
+- 실행 파일은 브라우저에서 장면 넘김, 정답 숨김, 수정 저장·취소, 내려받은 파일 정리를 확인했습니다. 모든 브라우저·기기에서 시험하지는 않았습니다.
+- Hallmark와 Unslop은 함께 배포하지 않습니다. 설치된 경우에만 쓰며, 이 경로로 실제 웹사이트를 만들어 보는 검증은 아직 하지 않았습니다.
+
+### English
+
+Baseline: main commit `7f64e6a` (v1.1).
+
+- **HTML deck runtime:** dependency-free CSS/JS with stage scaling, scene navigation, URL state, fullscreen, print fallback, and a starter deck.
+- **Shared layout names:** nine layout names used as both HTML `data-layout` values and PPTX layout names; scenes center vertically by default.
+- **Motion attributes:** step, motion, step-out/swap, and focus attributes mapped to the motion grammar; hidden answers stay `aria-hidden` and `inert`; reduced motion respected.
+- **Typo-edit mode (always included):** in-place text fixes saved per deck in local storage, with an edited-copy download and reset.
+- **Delivery:** `scripts/inline-deck.mjs` inlines the runtime into one HTML file.
+- **Website route:** Hallmark template, then Unslop polish, with Korean font and line-break fixes and Codex/Claude Code install notes.
+- **Korean language pass:** bundles `references/humanize-text.md` and points existing references to it.
+
+Runtime behavior was browser-tested; the Hallmark/Unslop route has not yet been run end to end.
+
 ## v1.1 — 2026-10-04
 
 기준: 직전 main 커밋 `76f0255`. 이전 배포에는 버전 태그가 없었으며, 존재하지 않는 v1.0 릴리스를 소급해 만들지 않습니다.

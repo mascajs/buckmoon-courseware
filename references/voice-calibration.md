@@ -4,7 +4,7 @@ Read this reference when a new project needs substantial student-facing copy or 
 
 ## Purpose
 
-`humanize-text` removes common AI patterns. It does not know how this user would actually order a sentence, address students, explain a difficult term, or write a slide title. Build a small project voice profile before drafting at scale, then use `humanize-text` only as a second-pass detector.
+[`humanize-text`](humanize-text.md) removes common AI patterns. It does not know how this user would actually order a sentence, address students, explain a difficult term, or write a slide title. Build a small project voice profile before drafting at scale, then use `humanize-text` only as a second-pass detector.
 
 The user's own rewrites outrank generic natural-language rules. Do not “improve” a confirmed user expression back into a smoother but less characteristic AI sentence.
 

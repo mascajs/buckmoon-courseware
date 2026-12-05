@@ -153,7 +153,7 @@ If a scene fails, merge it with a neighboring scene, add the missing bridge, or 
 - The total duration stays within the confirmed class time, including any setup, transition, presentation, submission, or reflection time the lesson actually uses.
 ## Human-language pass
 
-Before drafting substantial Korean copy, apply the project voice profile from [voice-calibration.md](voice-calibration.md). Use `humanize-text` afterward when it is available. For Korean, load its common and Korean rule packs. The user's confirmed rewrites outrank the rule pack.
+Before drafting substantial Korean copy, apply the project voice profile from [voice-calibration.md](voice-calibration.md). Then run the bundled [humanize-text.md](humanize-text.md) pass with its common, Korean, packaging, and surface rules. The user's confirmed rewrites outrank the rule pack.
 
 1. Draft from the approved lesson facts and the confirmed voice profile.
 2. Check Korean sentence order, visible context, and whether an omitted subject or object is actually recoverable.

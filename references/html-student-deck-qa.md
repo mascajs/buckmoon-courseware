@@ -1,6 +1,6 @@
 # Student-facing HTML production and QA
 
-Use this reference when BuckMoon produces an HTML deck for students to watch or operate in class.
+Use this reference when BuckMoon produces an HTML deck for students to watch or operate in class. Build the deck on the shared runtime described in [html-deck-runtime.md](html-deck-runtime.md); this file covers design and QA.
 
 ## Shared design, HTML implementation
 
@@ -27,16 +27,17 @@ If the user requests student-only output:
 - treat lesson time, scene numbers, page counts, progress rails, core/optional labels, presenter cues, and rehearsal markers as production metadata;
 - place controls outside the configured lesson stage when possible. If they share the viewport, auto-hide them and keep them outside the content grid.
 
-## Optional edit mode
+## Typo-edit mode (default)
 
-Add edit mode only when it is part of the approved deliverable. The optional presenter capability contract is in `presenter-tools.md`.
+Every HTML deck includes the runtime's typo-edit mode ([html-deck-runtime.md](html-deck-runtime.md#typo-edit-mode-always-included)). Do not remove it, even from a student-only file; it exposes only visible student text and adds no teacher content.
 
-- Keep edit mode off during normal presentation.
-- Make only approved student-facing text editable.
-- Disable navigation shortcuts while focus is inside editable text or form controls.
-- If browser storage is used, explain its device and browser limits.
-- When portability matters, provide an explicit action that exports a self-contained edited copy.
-- Hide editing controls in fullscreen and print output.
+- Edit mode is off during normal presentation and starts only from the `수정` button or the `E` key.
+- Only visible student-facing text is editable; unrevealed steps, SVG, and `data-no-edit` regions are not.
+- Navigation shortcuts are suspended while typing.
+- Changes persist in that browser only; `수정본 내려받기` exports a self-contained edited copy.
+- Controls and the edit bar never print.
+
+Editing beyond text (images, hiding scenes, notes) is optional and follows [presenter-tools.md](presenter-tools.md).
 
 ## Copy that can stand on its own
 
@@ -47,7 +48,7 @@ Every visible sentence must remain understandable when the teacher pauses.
 - Do not use a clever slogan where a direct explanation is needed.
 - Shorten by removing repetition, not by removing the relationship students must understand.
 
-Run `humanize-text` after the factual draft is stable. Diagnose the exact AI tell first. Preserve the user's directness, ordinary verbs, technical terms, facts, numbers, and quotations. After rendering, reread each line in its visual context and rewrite anything that becomes ambiguous without the teacher script.
+Run [`humanize-text`](humanize-text.md) after the factual draft is stable. Diagnose the exact AI tell first. Preserve the user's directness, ordinary verbs, technical terms, facts, numbers, and quotations. After rendering, reread each line in its visual context and rewrite anything that becomes ambiguous without the teacher script.
 
 ## Stage and spatial safety
 
@@ -88,3 +89,4 @@ Before delivery:
 5. Confirm that no state before the answer step exposes the answer visually, semantically, or to assistive technology.
 6. Produce a montage or equivalent overview for visual review.
 7. Test navigation, back behavior, motion-reduced behavior, fullscreen or responsive fit, and static/print fallback when included.
+8. Run the runtime checks in [html-deck-runtime.md](html-deck-runtime.md#runtime-qa), including one typo fix, reload, and edited-copy download.

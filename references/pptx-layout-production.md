@@ -30,7 +30,7 @@ Scene / matching script section:
 Student action and understanding:
 Evidence shape: quantity, comparison dimensions, sequence, image, or text
 Canonical wording and indispensable labels:
-Composition family and reason:
+Composition family and reason / shared layout name (also the HTML `data-layout`):
 Project layout name / placeholder roles / inheritance or capability limits:
 Dominant element / reading order:
 Regions and proportions / title allocation / whitespace:
