@@ -9,8 +9,8 @@ The runtime has no dependencies and works from `file://`, offline, in Chrome, Ed
 | File | Role |
 |---|---|
 | `assets/html-deck/deck-runtime.css` | stage, scene states, layout skeletons, motion, controls, edit-mode styling, print fallback |
-| `assets/html-deck/deck-runtime.js` | navigation, reveal steps, URL state, fullscreen, typo-edit mode |
-| `assets/html-deck/starter.html` | a short working example of every layout and motion attribute; copy its structure, not its content or colors |
+| `assets/html-deck/deck-runtime.js` | navigation, reveal steps, URL state, fullscreen, typo-edit mode, presenter window, black screen, laser |
+| `assets/html-deck/packs/<pack>/` | design packs: a whole-deck device with all layouts designed (`PACK.md`, `pack.css`, `pack.js`, `sample.html`) |
 | `scripts/inline-deck.mjs` | inlines the runtime into one self-contained HTML file for delivery |
 
 Build in the private build directory with linked runtime files, then deliver one inlined file:
@@ -38,6 +38,20 @@ Do not edit the runtime files to restyle one lesson. Override `--bm-*` tokens an
 - Every scene centers its content vertically by default. This is a fixed user rule; do not override it to push content to the top.
 - The stage defaults to 1920×1080 (16:9). Change `--bm-stage-w/h` only when the display or the source template requires it.
 - Without JavaScript, scenes read top to bottom with all content visible. Print shows every scene and every step on its own page.
+
+## Design packs
+
+A pack is one teaching device carried through the whole deck, with every layout already designed in it. Start from a pack when one fits the lesson; it gives a designed deck instead of bare skeletons. Read the pack's `PACK.md`, open its `sample.html`, and copy the structure and the device, not the sample lesson's content.
+
+| Pack | Device | Fits |
+|---|---|---|
+| `code-follow` 코드 따라하기 | block runner: the script runs one block per advance while a robot draws on graph paper | block coding, educational robots, algorithms, first text code |
+| `ai-chat` AI 대화 | one chat window: a request goes in, the answer comes back, the revised request (added words lit, cut words struck) changes the answer | AI-assisted lesson prep, prompt writing, reviewing AI output, teacher training |
+| `lab-note` 실험 노트 | measuring plate: the teacher drags a slider and the chart and drawing redraw on the spot; orange = the value changed now, cyan = the reference | variable-control experiments, proportion and functions, measurement and graphs |
+
+- A supplied design file (e.g. a DESIGN.md from getdesign.md) changes only the pack's color and font tokens. Keep the device, the layouts, and the meaning of each color role.
+- If no pack fits, build from the skeletons below and the visual library, and say so.
+- Load order: `deck-runtime.css`, `pack.css`, the deck's own token block; `deck-runtime.js`, then `pack.js`.
 
 ## Layout names shared with PPTX
 
@@ -83,6 +97,16 @@ Start from the attributes above; most lessons need nothing more. When a scene ne
 | A video clip to embed, not deck motion | HyperFrames (`~/.agents/skills/hyperframes`) | HyperFrames |
 
 Do not pull a JavaScript animation library from a CDN by default: classrooms are often offline. If one is essential, inline it and state its license. Never add looping or decorative motion that teaches nothing.
+
+## Presenter window (always included)
+
+`P` (or the `발표자` button) opens a second window for the teacher; the first window stays on the projector.
+
+- **Shows:** the current state and the next state as live previews, the scene's teacher notes, elapsed time, the clock, and pace against the plan.
+- **Notes:** write them in `<aside class="bm-notes">` inside each scene. They never appear on the stage, in edit mode, or in print. `<p data-at="2">` lights up at advance 2.
+- **Plan:** `data-time="3"` on a scene sets its planned minutes; the window reports 예정보다 빠름/늦음.
+- **Controls:** 이전·다음 (arrows, Space), 빨간 점으로 가리키기 `L` (move over the current preview; a red dot follows on the projector), 화면 가리기 `B` (blacks out the projector until pressed again), 타이머 `T`, 청중 화면 다시 맞추기.
+- Notes are teacher text. For a student-only file, remove every `.bm-notes` before delivery.
 
 ## Typo-edit mode (always included)
 

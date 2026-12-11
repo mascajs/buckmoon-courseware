@@ -1,0 +1,229 @@
+/* BuckMoon pack · 코드 따라하기 (code-follow)
+   Device: a block runner. The script on the left executes one block per advance;
+   the robot on the graph-paper stage moves and draws as it does.
+   Load after deck-runtime.css. Change colors and fonts only through the tokens below. */
+
+:root {
+  /* surfaces */
+  --cf-paper: #f6f5ef;        /* graph paper */
+  --cf-grid: #e3e1d6;         /* graph lines */
+  --cf-panel: #ffffff;        /* script panel */
+  --cf-board: #1f3a33;        /* chalkboard scenes (statement, pause) */
+  --cf-on-board: #eef2ea;
+  --cf-chalk: #f2d46b;        /* chalk accent on the board */
+  /* ink */
+  --cf-ink: #1e2321;
+  --cf-ink-2: #4f5651;
+  --cf-ink-3: #7c827c;
+  --cf-rule: #d7d4c7;
+  /* meanings — keep these roles when re-coloring */
+  --cf-now: #ffd84d;          /* the block running right now */
+  --cf-now-bg: #fff3c2;
+  --cf-path: #e5532b;         /* the line the robot has drawn */
+  --cf-ghost: #9aa09a;        /* a predicted or planned path (dashed) */
+  --cf-bug: #c4362a;          /* a mistake to find */
+  --cf-fix: #1d8a5b;          /* the corrected value */
+  /* block categories (block-coding convention) */
+  --cf-start: #c8475e;
+  --cf-move: #2f6fdb;
+  --cf-turn: #6a52cc;
+  --cf-loop: #e08a1e;
+  --cf-pen: #2e9a68;
+  /* type */
+  --cf-font-title: "Paperlogy", "Pretendard", "Malgun Gothic", sans-serif;
+  --cf-font-body: "Paperlogy", "Pretendard", "Malgun Gothic", sans-serif;
+  --cf-font-mono: "D2Coding", "Consolas", "Paperlogy", "Malgun Gothic", monospace;
+
+  --bm-paper: var(--cf-paper);
+  --bm-ink: var(--cf-ink);
+  --bm-muted: var(--cf-ink-2);
+  --bm-accent: var(--cf-path);
+  --bm-rule: var(--cf-rule);
+  --bm-backdrop: #121514;
+  --bm-font-body: var(--cf-font-body);
+  --bm-font-title: var(--cf-font-title);
+  --bm-title-size: 76px;
+  --bm-body-size: 32px;
+  --bm-pad-x: 128px;
+  --bm-pad-y: 120px;
+}
+
+/* ---------- surfaces ---------- */
+.cf .bm-scene {
+  background-color: var(--cf-paper);
+  background-image:
+    linear-gradient(var(--cf-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cf-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+.cf .bm-scene.cf-board { background: var(--cf-board); color: var(--cf-on-board); }
+.cf .bm-scene h1, .cf .bm-scene h2 { letter-spacing: -0.035em; font-weight: 700; }
+
+/* kicker: the only chrome. Where we are in the lesson, in mono. */
+.cf-kick {
+  position: absolute; left: var(--bm-pad-x); top: 56px;
+  font: 500 22px/1 var(--cf-font-mono); letter-spacing: .02em; color: var(--cf-ink-3);
+}
+.cf-kick b { color: var(--cf-ink); font-weight: 600; }
+.cf-board .cf-kick { color: rgba(238, 242, 234, .55); }
+.cf-board .cf-kick b { color: var(--cf-chalk); }
+
+.cf-lead { font-size: 30px; color: var(--cf-ink-2); line-height: 1.55; max-width: 26em; }
+.cf-mono { font-family: var(--cf-font-mono); }
+.cf-tag {
+  display: inline-block; font: 600 20px/1 var(--cf-font-mono); letter-spacing: .04em;
+  padding: 8px 12px; border-radius: 6px; background: var(--cf-ink); color: var(--cf-paper);
+}
+
+/* ---------- blocks ---------- */
+.cf-script { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; counter-reset: cf-line; }
+.cf-blk {
+  --c: var(--cf-move);
+  position: relative; display: flex; align-items: center; gap: .35em;
+  width: max-content; max-width: 100%;
+  padding: 14px 26px 14px 22px; border-radius: 10px;
+  background: var(--c); color: #fff;
+  font: 600 34px/1.2 var(--cf-font-body); letter-spacing: -0.01em;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .16);
+  transition: opacity 300ms, box-shadow 300ms, transform 300ms;
+}
+/* the puzzle notch every block-coding child knows */
+.cf-blk::before {
+  content: ""; position: absolute; left: 26px; top: -1px; width: 30px; height: 9px;
+  border-radius: 0 0 8px 8px; background: rgba(255, 255, 255, .38);
+}
+.cf-blk.start { --c: var(--cf-start); border-radius: 26px 26px 10px 10px; }
+.cf-blk.start::before { display: none; }
+.cf-blk.move { --c: var(--cf-move); }
+.cf-blk.turn { --c: var(--cf-turn); }
+.cf-blk.pen { --c: var(--cf-pen); }
+.cf-blk.loop { --c: var(--cf-loop); }
+.cf-val {
+  display: inline-block; min-width: 1.6em; text-align: center;
+  padding: 2px 10px; border-radius: 99px; background: #fff; color: var(--cf-ink);
+  font: 700 31px/1.2 var(--cf-font-mono);
+}
+.cf-val.blank { color: transparent; background: rgba(255, 255, 255, .88); min-width: 2.4em; }
+.cf-val.bug { background: #ffe1dc; color: var(--cf-bug); box-shadow: 0 0 0 4px var(--cf-bug); }
+.cf-val.fix { background: #dcf3e7; color: var(--cf-fix); box-shadow: 0 0 0 4px var(--cf-fix); }
+
+/* C-shaped repeat block: head, body (indented children), foot */
+.cf-loopbox { --c: var(--cf-loop); display: grid; grid-template-columns: 34px auto; width: max-content; }
+.cf-loopbox > .cf-blk { grid-column: 1 / -1; border-radius: 10px 10px 10px 0; }
+.cf-loopbox > .cf-blk.foot { border-radius: 0 10px 10px 10px; min-height: 26px; padding: 8px 26px; }
+.cf-loopbox > .cf-blk.foot::before { display: none; }
+.cf-loopbox > .cf-arm { background: var(--c); }
+.cf-loopbox > .cf-script { padding: 6px 0 6px 6px; }
+
+/* the running state, set by pack.js from the reveal step */
+.cf-run-live [data-line] { opacity: .42; }
+.cf-run-live [data-line].is-done { opacity: 1; }
+.cf-run-live [data-line].is-now {
+  opacity: 1; transform: translateX(14px);
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .16), 0 0 0 5px var(--cf-now), 0 10px 30px rgba(224, 170, 0, .35);
+}
+.cf-run-live [data-line].is-now::after {
+  content: "▶"; position: absolute; left: -46px; color: #d9a400; font-size: 26px;
+}
+
+
+/* ---------- script panel and stage ---------- */
+.cf-panel {
+  background: var(--cf-panel); border: 1px solid var(--cf-rule); border-radius: 14px;
+  padding: 34px 40px 34px 64px; box-shadow: 0 1px 0 rgba(0, 0, 0, .04);
+}
+.cf-panel-head {
+  display: flex; justify-content: space-between; margin: -10px -16px 22px -40px;
+  font: 500 20px/1 var(--cf-font-mono); color: var(--cf-ink-3);
+}
+.cf-stage {
+  position: relative; background: var(--cf-panel); border: 1px solid var(--cf-rule); border-radius: 14px; overflow: hidden;
+}
+.cf-stage svg { width: 100%; height: auto; display: block; }
+.cf-stage .g { stroke: #ecebe3; stroke-width: 1; }
+.cf-stage .g.major { stroke: #dedcd1; }
+.cf-stage-cap {
+  position: absolute; left: 20px; bottom: 16px; font: 500 19px/1 var(--cf-font-mono); color: var(--cf-ink-3);
+}
+.cf-path { fill: none; stroke: var(--cf-path); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.cf-ghost { fill: none; stroke: var(--cf-ghost); stroke-width: 5; stroke-dasharray: 2 14; stroke-linecap: round; }
+.cf-origin { fill: var(--cf-ink); }
+.cf-run-live [data-seg] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms cubic-bezier(.3,.6,.2,1); }
+.cf-run-live [data-seg].is-drawn { stroke-dashoffset: 0; }
+.cf-bot { transition: transform 700ms cubic-bezier(.3,.6,.2,1); }
+.cf-bot .body { fill: var(--cf-ink); }
+.cf-bot .eye { fill: var(--cf-now); }
+.cf-bot .pen { fill: var(--cf-path); }
+
+/* ---------- layouts in this pack ---------- */
+/* cover: title left, the finished run on the right. A complete still frame. */
+.cf [data-layout="cover"] .cf-cover { display: grid; grid-template-columns: minmax(0, 1fr) 1000px; gap: 80px; align-items: center; }
+.cf [data-layout="cover"] h1 { font-size: 132px; line-height: 1.08; }
+.cf [data-layout="cover"] .cf-sub { margin-top: 36px; font: 500 30px/1.4 var(--cf-font-mono); color: var(--cf-ink-2); }
+.cf-cover-run { position: relative; height: 700px; }
+.cf-cover-run .cf-stage { position: absolute; right: 0; top: 0; width: 520px; box-shadow: 0 30px 60px rgba(30, 35, 33, .12); }
+.cf-cover-run .cf-float { position: absolute; left: 0; bottom: 0; z-index: 1; width: max-content; box-shadow: 0 24px 50px rgba(30, 35, 33, .14); }
+
+/* statement on the board */
+.cf [data-layout="statement"].cf-board h2 { --bm-title-size: 104px; color: var(--cf-on-board); max-width: none; }
+.cf-flow { display: flex; align-items: center; gap: 28px; justify-content: center; }
+.cf-flow .cf-blk { font-size: 34px; }
+.cf-arrow { font: 700 54px/1 var(--cf-font-mono); color: var(--cf-chalk); }
+
+/* sequence: the runner itself */
+.cf [data-layout="sequence"] .cf-runner { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 64px; align-items: center; }
+.cf-runner .cf-stage { max-width: 760px; }
+.cf-head { display: flex; align-items: baseline; gap: 28px; }
+.cf-head .cf-lead { font-size: 28px; }
+
+/* compare: two scripts, one result */
+.cf [data-layout="compare"] .cf-two { display: grid; grid-template-columns: max-content 140px max-content; justify-content: start; align-items: center; gap: 0; }
+.cf-two .cf-eq { text-align: center; font: 700 64px/1 var(--cf-font-mono); color: var(--cf-ink-3); }
+.cf-colhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+.cf-colhead b { font-size: 38px; letter-spacing: -0.02em; }
+.cf-count { font: 600 26px/1 var(--cf-font-mono); color: var(--cf-ink-3); }
+.cf-count em { font-style: normal; color: var(--cf-path); }
+.cf-mini { width: 220px; }
+.cf-result { display: flex; gap: 22px; align-items: center; margin-top: 26px; font-size: 26px; color: var(--cf-ink-2); }
+
+/* number: one huge value with its block */
+.cf [data-layout="number"] .cf-num { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 72px; align-items: center; }
+.cf [data-layout="number"] .bm-big { font: 700 380px/0.9 var(--cf-font-title); letter-spacing: -0.06em; color: var(--cf-ink); }
+.cf [data-layout="number"] .bm-big sup { font-size: .42em; vertical-align: top; position: relative; top: .1em; color: var(--cf-path); }
+.cf-calc { font: 600 44px/1.3 var(--cf-font-mono); color: var(--cf-ink); }
+.cf-calc span { color: var(--cf-path); }
+.cf-calc.alt { color: var(--cf-ink-3); font-size: 36px; }
+.cf-calc.alt span { color: var(--cf-turn); }
+
+/* evidence: the drawing dominates, the reading sits at its side */
+.cf [data-layout="evidence"] .bm-cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; }
+.cf-gap { fill: none; stroke: var(--cf-bug); stroke-width: 5; stroke-dasharray: 10 10; }
+.cf-read { display: flex; flex-direction: column; gap: 30px; }
+.cf-read dt { font: 600 22px/1 var(--cf-font-mono); color: var(--cf-ink-3); margin-bottom: 10px; }
+.cf-read dd { margin: 0; font-size: 34px; line-height: 1.4; }
+
+/* split: predict vs run */
+.cf [data-layout="split"] .cf-pr { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.cf-pr figure { margin: 0; }
+.cf-pr figcaption { font: 600 24px/1 var(--cf-font-mono); color: var(--cf-ink-3); margin-bottom: 14px; }
+.cf-pr figcaption b { color: var(--cf-ink); }
+
+/* activity: task, blanks, checks */
+.cf [data-layout="activity"] .bm-cols { grid-template-columns: minmax(0, 1fr) 680px; gap: 72px; align-items: center; }
+.cf-checks { list-style: none; padding: 0; margin: 44px 0 0; display: flex; flex-direction: column; gap: 16px; font-size: 30px; }
+.cf-checks li::before { content: ""; display: inline-block; width: 26px; height: 26px; margin-right: 16px; vertical-align: -3px; border: 3px solid var(--cf-ink); border-radius: 6px; }
+.cf-ans { position: absolute; inset: 0; display: grid; place-items: center; color: var(--cf-fix); font-weight: 700; }
+.cf-val.has-ans { position: relative; }
+
+/* pause on the board */
+.cf [data-layout="pause"].cf-board h2 { color: var(--cf-on-board); --bm-title-size: 92px; }
+.cf-hold { display: inline-flex; align-items: center; gap: 22px; padding: 22px 40px 22px 28px; border-radius: 14px; background: var(--cf-chalk); color: var(--cf-board); font: 700 40px/1 var(--cf-font-body); }
+.cf-hold i { display: inline-flex; gap: 8px; }
+.cf-hold i::before, .cf-hold i::after { content: ""; width: 12px; height: 40px; border-radius: 3px; background: currentColor; }
+.cf-board .cf-lead { color: rgba(238, 242, 234, .72); }
+
+@media print {
+  .cf-run-live [data-line] { opacity: 1 !important; transform: none !important; }
+  .cf-run-live [data-seg] { stroke-dashoffset: 0 !important; }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견본 · 실험 노트</title>
+<!-- BuckMoon pack sample: lab-note. Copy the structure and the device, not this lesson's content. -->
+<link rel="stylesheet" href="../../deck-runtime.css">
+<link rel="stylesheet" href="pack.css">
+</head>
+<body>
+<main class="bm-deck ln" data-deck-id="buckmoon-pack-lab-note-sample">
+<section class="bm-scene" id="cover" data-layout="cover" data-time="1">
+<p class="ln-kick"><b>EXP 03</b> · 과학 · 용수철과 무게</p>
+<div class="ln-cover">
+  <div><h1>용수철과<br>무게</h1><p class="ln-sub">추 1개 → 2 cm</p></div>
+  <div class="ln-plate"><svg class="ln-chart" viewBox="0 0 720 490" aria-hidden="true"><line class="gl" x1="90.0" y1="40" x2="90.0" y2="400"/><text x="90.0" y="434" text-anchor="middle">0</text><line class="gl" x1="186.7" y1="40" x2="186.7" y2="400"/><text x="186.7" y="434" text-anchor="middle">1</text><line class="gl" x1="283.3" y1="40" x2="283.3" y2="400"/><text x="283.3" y="434" text-anchor="middle">2</text><line class="gl" x1="380.0" y1="40" x2="380.0" y2="400"/><text x="380.0" y="434" text-anchor="middle">3</text><line class="gl" x1="476.7" y1="40" x2="476.7" y2="400"/><text x="476.7" y="434" text-anchor="middle">4</text><line class="gl" x1="573.3" y1="40" x2="573.3" y2="400"/><text x="573.3" y="434" text-anchor="middle">5</text><line class="gl" x1="670.0" y1="40" x2="670.0" y2="400"/><text x="670.0" y="434" text-anchor="middle">6</text><line class="gl" x1="90" y1="400.0" x2="670" y2="400.0"/><text x="74" y="407.0" text-anchor="end">0</text><line class="gl" x1="90" y1="340.0" x2="670" y2="340.0"/><text x="74" y="347.0" text-anchor="end">2</text><line class="gl" x1="90" y1="280.0" x2="670" y2="280.0"/><text x="74" y="287.0" text-anchor="end">4</text><line class="gl" x1="90" y1="220.0" x2="670" y2="220.0"/><text x="74" y="227.0" text-anchor="end">6</text><line class="gl" x1="90" y1="160.0" x2="670" y2="160.0"/><text x="74" y="167.0" text-anchor="end">8</text><line class="gl" x1="90" y1="100.0" x2="670" y2="100.0"/><text x="74" y="107.0" text-anchor="end">10</text><line class="gl" x1="90" y1="40.0" x2="670" y2="40.0"/><text x="74" y="47.0" text-anchor="end">12</text><line class="ax" x1="90" y1="400" x2="670" y2="400"/><line class="ax" x1="90" y1="400" x2="90" y2="40"/><text class="lab" x="670" y="472" text-anchor="end">추 개수</text><text class="lab" x="30" y="26">늘어난 길이(cm)</text><g><path class="ln-ref-line" d="M90.0 400.0 L670.0 220.0"/><text x="680.0" y="228.0" style="fill:var(--ln-ref)">B</text></g><path class="ln-live-line" d="M90.0 400.0 L670.0 40.0"/><circle class="ln-dot" cx="90.0" cy="400.0" r="9"/><circle class="ln-dot" cx="186.7" cy="340.0" r="9"/><circle class="ln-dot" cx="283.3" cy="280.0" r="9"/><circle class="ln-dot" cx="380.0" cy="220.0" r="9"/><circle class="ln-dot" cx="476.7" cy="160.0" r="9"/><circle class="ln-dot" cx="573.3" cy="100.0" r="9"/><circle class="ln-dot" cx="670.0" cy="40.0" r="9"/><text x="684.0" y="48.0" style="fill:var(--ln-live)">A</text></svg><p class="ln-fig"><b>FIG. 1</b> 추 개수와 늘어난 길이 · A 용수철 / B 용수철</p></div>
+</div>
+<aside class="bm-notes"><p>추를 하나씩 매달면 용수철이 얼마나 늘어나는지 재고, 그래프로 규칙을 찾습니다.</p></aside>
+</section>
+<section class="bm-scene ln-slate" id="cycle" data-layout="statement" data-time="2">
+<p class="ln-kick"><b>방법</b> · 실험의 순서</p>
+<h2>예상 → 측정 → 비교</h2>
+<div class="ln-cycle" data-step="1" data-motion="rise"><span>예상 적기</span><em>→</em><span>바꾸고 재기</span><em>→</em><span>기준과 비교</span></div>
+<aside class="bm-notes"><p>측정보다 예상이 먼저입니다. 예상을 적어야 결과가 놀랍거나 당연하게 보입니다.</p><p data-at="1">주황 = 지금 바꾸는 값, 파랑 = 비교 기준. 오늘 화면의 색 약속입니다.</p></aside>
+</section>
+<section class="bm-scene" id="vars" data-layout="define" data-time="3">
+<p class="ln-kick"><b>용어</b> · 변인</p>
+<h2>변인</h2>
+<p class="ln-lead">실험에서 바꾸거나, 재거나, 같게 지키는 조건</p>
+<dl class="ln-var" data-step="1" data-motion="rise">
+  <div><dt>바꾸는 것</dt><dd>추 개수</dd><p>0개부터 6개까지 하나씩</p></div>
+  <div><dt>재는 것</dt><dd>늘어난 길이</dd><p>자로 cm까지</p></div>
+  <div><dt>같게 지키는 것</dt><dd>용수철 · 추 무게</dd><p>한 번에 하나만 바꾸기</p></div>
+</dl>
+<aside class="bm-notes"><p>세 칸을 먼저 비워 두고 학생에게 채우게 해도 됩니다.</p><p data-at="1">"같게 지키는 것"이 가장 자주 빠집니다.</p></aside>
+</section>
+<section class="bm-scene" id="steps" data-layout="sequence" data-time="3">
+<p class="ln-kick"><b>순서</b> · 모둠 실험</p>
+<h2>실험 순서</h2>
+<ol class="ln-seq">
+  <li data-step="1" data-motion="rise"><b>매달기</b><p>스탠드에 용수철을 걸고 처음 길이를 잰다</p></li>
+  <li data-step="2" data-motion="rise"><b>추 더하기</b><p>추를 하나씩 더 단다</p></li>
+  <li data-step="3" data-motion="rise"><b>재기</b><p>멈춘 뒤 늘어난 길이를 기록표에 쓴다</p></li>
+  <li data-step="4" data-motion="rise"><b>점 찍기</b><p>그래프에 점을 찍고 이어 본다</p></li>
+</ol>
+<aside class="bm-notes"><p>용수철이 흔들림을 멈춘 뒤 재야 값이 맞습니다.</p></aside>
+</section>
+<section class="bm-scene" id="live" data-layout="evidence" data-time="6">
+<p class="ln-kick"><b>EXP 03</b> · 변인 — 추 개수</p>
+<div class="ln-lab" data-lab="spring">
+  <div class="ln-lab-wrap">
+    <div class="ln-plate"><svg class="ln-chart" viewBox="0 0 720 490" aria-hidden="true"><line class="gl" x1="90.0" y1="40" x2="90.0" y2="400"/><text x="90.0" y="434" text-anchor="middle">0</text><line class="gl" x1="186.7" y1="40" x2="186.7" y2="400"/><text x="186.7" y="434" text-anchor="middle">1</text><line class="gl" x1="283.3" y1="40" x2="283.3" y2="400"/><text x="283.3" y="434" text-anchor="middle">2</text><line class="gl" x1="380.0" y1="40" x2="380.0" y2="400"/><text x="380.0" y="434" text-anchor="middle">3</text><line class="gl" x1="476.7" y1="40" x2="476.7" y2="400"/><text x="476.7" y="434" text-anchor="middle">4</text><line class="gl" x1="573.3" y1="40" x2="573.3" y2="400"/><text x="573.3" y="434" text-anchor="middle">5</text><line class="gl" x1="670.0" y1="40" x2="670.0" y2="400"/><text x="670.0" y="434" text-anchor="middle">6</text><line class="gl" x1="90" y1="400.0" x2="670" y2="400.0"/><text x="74" y="407.0" text-anchor="end">0</text><line class="gl" x1="90" y1="340.0" x2="670" y2="340.0"/><text x="74" y="347.0" text-anchor="end">2</text><line class="gl" x1="90" y1="280.0" x2="670" y2="280.0"/><text x="74" y="287.0" text-anchor="end">4</text><line class="gl" x1="90" y1="220.0" x2="670" y2="220.0"/><text x="74" y="227.0" text-anchor="end">6</text><line class="gl" x1="90" y1="160.0" x2="670" y2="160.0"/><text x="74" y="167.0" text-anchor="end">8</text><line class="gl" x1="90" y1="100.0" x2="670" y2="100.0"/><text x="74" y="107.0" text-anchor="end">10</text><line class="gl" x1="90" y1="40.0" x2="670" y2="40.0"/><text x="74" y="47.0" text-anchor="end">12</text><line class="ax" x1="90" y1="400" x2="670" y2="400"/><line class="ax" x1="90" y1="400" x2="90" y2="40"/><text class="lab" x="670" y="472" text-anchor="end">추 개수</text><text class="lab" x="30" y="26">늘어난 길이(cm)</text><g data-step="1"><path class="ln-ref-line" d="M90.0 400.0 L670.0 220.0"/><text x="680.0" y="228.0" style="fill:var(--ln-ref)">B</text></g><path class="ln-live-line" data-o="line"/><g data-o="dots"></g><circle class="ln-now" r="13" data-o="now"/></svg><p class="ln-fig"><b>FIG. 2</b> 주황 A · 파랑 B</p></div>
+    <div class="ln-plate" style="padding:20px 10px"><svg class="ln-spring" viewBox="0 0 400 640" aria-hidden="true"><line class="ruler" x1="0" y1="40" x2="400" y2="40" style="stroke-width:6;stroke:var(--ln-ink)"/><line class="ruler" x1="10" y1="210" x2="30" y2="210"/><line class="ruler" x1="10" y1="232" x2="22" y2="232"/><line class="ruler" x1="10" y1="254" x2="22" y2="254"/><line class="ruler" x1="10" y1="276" x2="22" y2="276"/><line class="ruler" x1="10" y1="298" x2="22" y2="298"/><line class="ruler" x1="10" y1="320" x2="30" y2="320"/><line class="ruler" x1="10" y1="342" x2="22" y2="342"/><line class="ruler" x1="10" y1="364" x2="22" y2="364"/><line class="ruler" x1="10" y1="386" x2="22" y2="386"/><line class="ruler" x1="10" y1="408" x2="22" y2="408"/><line class="ruler" x1="10" y1="430" x2="30" y2="430"/><line class="ruler" x1="10" y1="452" x2="22" y2="452"/><line class="ruler" x1="10" y1="474" x2="22" y2="474"/><line class="ruler" x1="10" y1="496" x2="22" y2="496"/><line class="ruler" x1="10" y1="518" x2="22" y2="518"/><line class="ruler" x1="10" y1="540" x2="30" y2="540"/><text x="36" y="216">0</text><g data-o="spring"></g></svg></div>
+    <div class="ln-lab-side">
+      <h2>직접 바꿔 보기</h2>
+      <div class="ln-ctl"><div class="ln-ctl-head"><span>추 개수 <span class="ln-live-tag">LIVE</span></span><output data-o="n">3개</output></div>
+        <input class="ln-rng" type="range" min="0" max="6" step="1" value="3" aria-label="추 개수">
+        <div class="ln-ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></div>
+      <p class="ln-read">늘어난 길이 <b data-o="cm">6 cm</b></p>
+      <p class="ln-read" data-step="1" data-motion="rise">같은 추에서 B는 <i data-o="ref">3 cm</i></p>
+    </div>
+  </div>
+</div>
+<aside class="bm-notes"><p>손잡이를 끌거나, 누른 뒤 ← →로 하나씩. R은 처음 값(3개)으로.</p><p>"추가 1개 늘 때마다 길이는?" 값을 두세 번 바꿔 본 뒤 물어보세요.</p><p data-at="1">B 용수철이 함께 켜집니다. 어느 쪽이 더 단단한지 말하게 하기.</p></aside>
+</section>
+<section class="bm-scene" id="ab" data-layout="compare" data-time="3">
+<p class="ln-kick"><b>비교</b> · 용수철 A · B</p>
+<h2>두 용수철 비교</h2>
+<div class="bm-cols">
+  <table><thead><tr><th>추</th><th>A (cm)</th><th>B (cm)</th></tr></thead><tbody>
+  <tr><td>0개</td><td class="live">0</td><td class="ref">0</td></tr><tr><td>1개</td><td class="live">2</td><td class="ref">1</td></tr><tr><td>2개</td><td class="live">4</td><td class="ref">2</td></tr><tr><td>3개</td><td class="live">6</td><td class="ref">3</td></tr><tr><td>4개</td><td class="live">8</td><td class="ref">4</td></tr><tr><td>5개</td><td class="live">10</td><td class="ref">5</td></tr><tr><td>6개</td><td class="live">12</td><td class="ref">6</td></tr>
+  </tbody></table>
+  <div class="ln-plate" data-step="1" data-motion="grow"><svg class="ln-chart" viewBox="0 0 720 490" aria-hidden="true"><line class="gl" x1="90.0" y1="40" x2="90.0" y2="400"/><text x="90.0" y="434" text-anchor="middle">0</text><line class="gl" x1="186.7" y1="40" x2="186.7" y2="400"/><text x="186.7" y="434" text-anchor="middle">1</text><line class="gl" x1="283.3" y1="40" x2="283.3" y2="400"/><text x="283.3" y="434" text-anchor="middle">2</text><line class="gl" x1="380.0" y1="40" x2="380.0" y2="400"/><text x="380.0" y="434" text-anchor="middle">3</text><line class="gl" x1="476.7" y1="40" x2="476.7" y2="400"/><text x="476.7" y="434" text-anchor="middle">4</text><line class="gl" x1="573.3" y1="40" x2="573.3" y2="400"/><text x="573.3" y="434" text-anchor="middle">5</text><line class="gl" x1="670.0" y1="40" x2="670.0" y2="400"/><text x="670.0" y="434" text-anchor="middle">6</text><line class="gl" x1="90" y1="400.0" x2="670" y2="400.0"/><text x="74" y="407.0" text-anchor="end">0</text><line class="gl" x1="90" y1="340.0" x2="670" y2="340.0"/><text x="74" y="347.0" text-anchor="end">2</text><line class="gl" x1="90" y1="280.0" x2="670" y2="280.0"/><text x="74" y="287.0" text-anchor="end">4</text><line class="gl" x1="90" y1="220.0" x2="670" y2="220.0"/><text x="74" y="227.0" text-anchor="end">6</text><line class="gl" x1="90" y1="160.0" x2="670" y2="160.0"/><text x="74" y="167.0" text-anchor="end">8</text><line class="gl" x1="90" y1="100.0" x2="670" y2="100.0"/><text x="74" y="107.0" text-anchor="end">10</text><line class="gl" x1="90" y1="40.0" x2="670" y2="40.0"/><text x="74" y="47.0" text-anchor="end">12</text><line class="ax" x1="90" y1="400" x2="670" y2="400"/><line class="ax" x1="90" y1="400" x2="90" y2="40"/><text class="lab" x="670" y="472" text-anchor="end">추 개수</text><text class="lab" x="30" y="26">늘어난 길이(cm)</text><g><path class="ln-ref-line" d="M90.0 400.0 L670.0 220.0"/><text x="680.0" y="228.0" style="fill:var(--ln-ref)">B</text></g><path class="ln-live-line" d="M90.0 400.0 L670.0 40.0"/><circle class="ln-dot" cx="90.0" cy="400.0" r="9"/><circle class="ln-dot" cx="186.7" cy="340.0" r="9"/><circle class="ln-dot" cx="283.3" cy="280.0" r="9"/><circle class="ln-dot" cx="380.0" cy="220.0" r="9"/><circle class="ln-dot" cx="476.7" cy="160.0" r="9"/><circle class="ln-dot" cx="573.3" cy="100.0" r="9"/><circle class="ln-dot" cx="670.0" cy="40.0" r="9"/><text x="684.0" y="48.0" style="fill:var(--ln-live)">A</text></svg><p class="ln-fig"><b>FIG. 3</b> 기울기가 클수록 잘 늘어난다</p></div>
+</div>
+<aside class="bm-notes"><p>표를 먼저 읽고 그래프는 다음 단계에 보여 줍니다.</p><p data-at="1">같은 표가 그래프에서는 두 직선의 기울기 차이로 보입니다.</p></aside>
+</section>
+<section class="bm-scene" id="rate" data-layout="number" data-time="2">
+<p class="ln-kick"><b>규칙</b> · 추 1개마다</p>
+<div class="ln-num">
+  <p class="bm-big">2<small>cm</small></p>
+  <div><p class="ln-read" style="font-size:40px">추 1개 → <b>2 cm</b></p>
+    <p class="ln-read" data-step="1" data-motion="rise" style="font-size:40px;margin-top:20px">추 5개 → <b>10 cm</b></p>
+    <p class="ln-lead" data-step="2" data-motion="rise" style="margin-top:26px">무게가 2배가 되면 늘어난 길이도 2배</p></div>
+</div>
+<aside class="bm-notes"><p>규칙을 숫자 하나로 말하게 합니다.</p><p data-at="1">재지 않은 값을 예상하는 데 규칙을 씁니다.</p></aside>
+</section>
+<section class="bm-scene" id="guess" data-layout="split" data-time="3">
+<p class="ln-kick"><b>예상</b> · 재기 전에 그려 보기</p>
+<div class="bm-cols">
+  <div><h2>예상과 측정</h2><p class="ln-lead" style="margin-top:28px">회색 점선: 모둠이 먼저 그린 예상</p><p class="ln-lead" data-step="1" data-motion="rise" style="margin-top:14px">주황 실선: 실제로 잰 값</p></div>
+  <div class="ln-plate"><svg class="ln-chart" viewBox="0 0 720 490" aria-hidden="true"><line class="gl" x1="90.0" y1="40" x2="90.0" y2="400"/><text x="90.0" y="434" text-anchor="middle">0</text><line class="gl" x1="186.7" y1="40" x2="186.7" y2="400"/><text x="186.7" y="434" text-anchor="middle">1</text><line class="gl" x1="283.3" y1="40" x2="283.3" y2="400"/><text x="283.3" y="434" text-anchor="middle">2</text><line class="gl" x1="380.0" y1="40" x2="380.0" y2="400"/><text x="380.0" y="434" text-anchor="middle">3</text><line class="gl" x1="476.7" y1="40" x2="476.7" y2="400"/><text x="476.7" y="434" text-anchor="middle">4</text><line class="gl" x1="573.3" y1="40" x2="573.3" y2="400"/><text x="573.3" y="434" text-anchor="middle">5</text><line class="gl" x1="670.0" y1="40" x2="670.0" y2="400"/><text x="670.0" y="434" text-anchor="middle">6</text><line class="gl" x1="90" y1="400.0" x2="670" y2="400.0"/><text x="74" y="407.0" text-anchor="end">0</text><line class="gl" x1="90" y1="340.0" x2="670" y2="340.0"/><text x="74" y="347.0" text-anchor="end">2</text><line class="gl" x1="90" y1="280.0" x2="670" y2="280.0"/><text x="74" y="287.0" text-anchor="end">4</text><line class="gl" x1="90" y1="220.0" x2="670" y2="220.0"/><text x="74" y="227.0" text-anchor="end">6</text><line class="gl" x1="90" y1="160.0" x2="670" y2="160.0"/><text x="74" y="167.0" text-anchor="end">8</text><line class="gl" x1="90" y1="100.0" x2="670" y2="100.0"/><text x="74" y="107.0" text-anchor="end">10</text><line class="gl" x1="90" y1="40.0" x2="670" y2="40.0"/><text x="74" y="47.0" text-anchor="end">12</text><line class="ax" x1="90" y1="400" x2="670" y2="400"/><line class="ax" x1="90" y1="400" x2="90" y2="40"/><text class="lab" x="670" y="472" text-anchor="end">추 개수</text><text class="lab" x="30" y="26">늘어난 길이(cm)</text><path class="ln-guess-line" d="M90.0 400.0 L670.0 130.0"/></svg><div data-step="1" style="position:absolute;inset:34px 38px 30px"><svg class="ln-chart" viewBox="0 0 720 490" aria-hidden="true"><line class="gl" x1="90.0" y1="40" x2="90.0" y2="400"/><text x="90.0" y="434" text-anchor="middle">0</text><line class="gl" x1="186.7" y1="40" x2="186.7" y2="400"/><text x="186.7" y="434" text-anchor="middle">1</text><line class="gl" x1="283.3" y1="40" x2="283.3" y2="400"/><text x="283.3" y="434" text-anchor="middle">2</text><line class="gl" x1="380.0" y1="40" x2="380.0" y2="400"/><text x="380.0" y="434" text-anchor="middle">3</text><line class="gl" x1="476.7" y1="40" x2="476.7" y2="400"/><text x="476.7" y="434" text-anchor="middle">4</text><line class="gl" x1="573.3" y1="40" x2="573.3" y2="400"/><text x="573.3" y="434" text-anchor="middle">5</text><line class="gl" x1="670.0" y1="40" x2="670.0" y2="400"/><text x="670.0" y="434" text-anchor="middle">6</text><line class="gl" x1="90" y1="400.0" x2="670" y2="400.0"/><text x="74" y="407.0" text-anchor="end">0</text><line class="gl" x1="90" y1="340.0" x2="670" y2="340.0"/><text x="74" y="347.0" text-anchor="end">2</text><line class="gl" x1="90" y1="280.0" x2="670" y2="280.0"/><text x="74" y="287.0" text-anchor="end">4</text><line class="gl" x1="90" y1="220.0" x2="670" y2="220.0"/><text x="74" y="227.0" text-anchor="end">6</text><line class="gl" x1="90" y1="160.0" x2="670" y2="160.0"/><text x="74" y="167.0" text-anchor="end">8</text><line class="gl" x1="90" y1="100.0" x2="670" y2="100.0"/><text x="74" y="107.0" text-anchor="end">10</text><line class="gl" x1="90" y1="40.0" x2="670" y2="40.0"/><text x="74" y="47.0" text-anchor="end">12</text><line class="ax" x1="90" y1="400" x2="670" y2="400"/><line class="ax" x1="90" y1="400" x2="90" y2="40"/><text class="lab" x="670" y="472" text-anchor="end">추 개수</text><text class="lab" x="30" y="26">늘어난 길이(cm)</text><path class="ln-live-line" d="M90.0 400.0 L670.0 40.0"/><circle class="ln-dot" cx="90.0" cy="400.0" r="9"/><circle class="ln-dot" cx="186.7" cy="340.0" r="9"/><circle class="ln-dot" cx="283.3" cy="280.0" r="9"/><circle class="ln-dot" cx="380.0" cy="220.0" r="9"/><circle class="ln-dot" cx="476.7" cy="160.0" r="9"/><circle class="ln-dot" cx="573.3" cy="100.0" r="9"/><circle class="ln-dot" cx="670.0" cy="40.0" r="9"/><text x="684.0" y="48.0" style="fill:var(--ln-live)">A</text></svg></div><p class="ln-fig"><b>FIG. 4</b> 예상은 추 6개에 9 cm</p></div>
+</div>
+<aside class="bm-notes"><p>예상과 측정이 다르면 틀린 게 아니라 발견입니다. 어디서부터 벌어졌는지 짚게 하세요.</p></aside>
+</section>
+<section class="bm-scene" id="record" data-layout="activity" data-time="10">
+<p class="ln-kick"><b>실습</b> · 모둠 · 10분</p>
+<div class="bm-cols">
+  <div><h2>실습: 기록표</h2>
+    <table style="margin-top:28px"><thead><tr><th>추</th><th>예상 (cm)</th><th>측정 (cm)</th></tr></thead>
+    <tbody class="ln-blank"><tr><td style="color:var(--ln-ink)">1개</td><td>0</td><td>0</td></tr><tr><td style="color:var(--ln-ink)">2개</td><td>0</td><td>0</td></tr><tr><td style="color:var(--ln-ink)">3개</td><td>0</td><td>0</td></tr><tr><td style="color:var(--ln-ink)">4개</td><td>0</td><td>0</td></tr></tbody></table></div>
+  <ul class="ln-checks"><li>예상 칸을 먼저 채운다</li><li>흔들림이 멈춘 뒤 잰다</li><li>그래프에 점을 찍는다</li><li>예상과 다른 곳에 ○ 표시</li></ul>
+</div>
+<aside class="bm-notes"><p>측정 칸을 먼저 채우는 모둠은 예상 칸을 비워 둔 채로 두게 하고, 다음에 예상부터 쓰게 지도합니다.</p></aside>
+</section>
+<section class="bm-scene ln-slate" id="hold" data-layout="pause" data-time="1">
+<p class="ln-kick"><b>멈춤</b> · 측정 전</p>
+<h2>잠깐 멈춤</h2>
+<p><span class="ln-hold">손 떼고 · 용수철 멈추기</span></p>
+<p class="ln-lead" style="margin-inline:auto">흔들림이 멈출 때까지 기다립니다</p>
+<aside class="bm-notes"><p>모든 모둠이 손을 뗄 때까지 기다린 뒤 다음 안내.</p></aside>
+</section>
+</main>
+<script src="../../deck-runtime.js"></script>
+<script src="pack.js"></script>
+<script>
+LabNote.register("spring", function (n, lab) {
+  var X0=90, Y0=400, UX=96.666667, UY=30.000000;
+  var px=function(i){return X0+i*UX}, py=function(c){return Y0-c*UY};
+  var q=function(s){return lab.querySelector('[data-o="'+s+'"]')};
+  q("line").setAttribute("d", "M"+px(0)+" "+py(0)+" L"+px(n)+" "+py(2*n));
+  var dots=""; for (var i=0;i<=n;i++) dots+='<circle class="ln-dot" cx="'+px(i)+'" cy="'+py(2*i)+'" r="9"/>';
+  q("dots").innerHTML=dots;
+  var now=q("now"); now.setAttribute("cx", px(n)); now.setAttribute("cy", py(2*n));
+  q("n").textContent=n+"개"; q("cm").textContent=(2*n)+" cm"; q("ref").textContent=n+" cm";
+  // spring drawing: A (live) and B (reference)
+  function spring(cm, x, cls, label){
+    var top=40, L=170+cm*22, p="M"+(x+90)+" "+top+" L"+(x+90)+" "+(top+20);
+    for (var i=0;i<12;i++){ var y=top+20+(L-40)*(i+.5)/12; p+=" L"+(x+(i%2?120:60))+" "+y.toFixed(1); }
+    p+=" L"+(x+90)+" "+(top+L-20)+" L"+(x+90)+" "+(top+L);
+    var w = cm ? '<rect class="w" x="'+(x+60)+'" y="'+(top+L)+'" width="60" height="'+(30+n*6)+'" rx="4"/>' : "";
+    return '<g class="'+cls+'"><path d="'+p+'"/>'+w+'<text x="'+(x+90)+'" y="24" text-anchor="middle">'+label+'</text></g>';
+  }
+  q("spring").innerHTML = spring(2*n, 40, "live", "A") + spring(n, 200, "ref", "B");
+});
+</script>
+</body>
+</html>

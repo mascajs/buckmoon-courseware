@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견본 · 코드 따라하기</title>
+<!-- BuckMoon pack sample: code-follow. Copy the structure and the device, not this lesson's content.
+     Fonts: Paperlogy is expected; deliver with the font inlined (see PACK.md). -->
+<link rel="stylesheet" href="../../deck-runtime.css">
+<link rel="stylesheet" href="pack.css">
+</head>
+<body>
+<main class="bm-deck cf" data-deck-id="buckmoon-pack-code-follow-sample">
+<section class="bm-scene" id="cover" data-layout="cover" data-time="1">
+<p class="cf-kick"><b>블록 코딩</b> › 로봇 그리기</p>
+<div class="cf-cover">
+  <div><h1>로봇으로<br>정사각형<br>그리기</h1><p class="cf-sub">앞으로 가기 + 돌기 → 4번 반복</p></div>
+  <div class="cf-cover-run">
+    <div class="cf-panel cf-float"><ol class="cf-script"><li class="cf-blk start">시작하기를 클릭했을 때</li><li class="cf-loopbox"><div class="cf-blk loop"><b class="cf-val ">4</b> 번 반복하기</div>
+<div class="cf-arm"></div><ol class="cf-script"><li class="cf-blk move">앞으로 <b class="cf-val ">10</b> cm 가기</li><li class="cf-blk turn">왼쪽으로 <b class="cf-val ">90</b> 도 돌기</li></ol><div class="cf-blk loop foot"></div></li></ol></div>
+    <div class="cf-stage "><svg viewBox="0 0 600 600" aria-hidden="true">
+<defs><pattern id="cfg1" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" class="g"/></pattern>
+<pattern id="cfg1M" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" class="g major"/></pattern></defs>
+<rect width="600" height="600" fill="url(#cfg1)"/><rect width="600" height="600" fill="url(#cfg1M)"/>
+<path class="cf-path" d="M150 450 H450 V150 H150 V450"/><g class="cf-bot" style="transform:translate(150px,450px) rotate(-360deg)"><rect class="body" x="-28" y="-28" width="56" height="56" rx="14"/>
+<circle class="eye" cx="13" cy="-11" r="6"/><circle class="eye" cx="13" cy="11" r="6"/><circle class="pen" r="7"/></g></svg></div>
+  </div>
+</div>
+<aside class="bm-notes"><p>오늘은 로봇이 블록을 어떻게 한 줄씩 읽는지 보고, 정사각형을 반복 블록으로 줄여 봅니다.</p><p>그림을 가리키며: "이 네모를 그리는 데 블록이 몇 개 필요할까요?"</p></aside>
+</section>
+<section class="bm-scene cf-board" id="order" data-layout="statement" data-time="2">
+<p class="cf-kick"><b>규칙</b> › 실행 순서</p>
+<h2>위에서 아래로, 한 블록씩</h2>
+<div class="cf-flow" data-step="1" data-motion="rise">
+  <ol class="cf-script"><li class="cf-blk start">시작</li></ol><span class="cf-arrow">→</span>
+  <ol class="cf-script"><li class="cf-blk move">앞으로 <b class="cf-val ">10</b> cm</li></ol><span class="cf-arrow">→</span>
+  <ol class="cf-script"><li class="cf-blk turn">왼쪽 <b class="cf-val ">90</b> 도</li></ol><span class="cf-arrow">→</span>
+  <ol class="cf-script"><li class="cf-blk move">앞으로 <b class="cf-val ">10</b> cm</li></ol>
+</div>
+<aside class="bm-notes"><p>로봇은 한 번에 블록 하나만 합니다. 다음 블록은 앞 블록이 끝나야 시작해요.</p><p data-at="1">손가락으로 블록을 하나씩 짚으며 같이 읽기. "시작 → 앞으로 → 돌고 → 앞으로."</p></aside>
+</section>
+<section class="bm-scene" id="repeat" data-layout="define" data-time="3">
+<p class="cf-kick"><b>블록</b> › 반복하기</p>
+<div class="bm-cols">
+  <div>
+    <h2>반복 블록</h2>
+    <p class="cf-lead" style="margin-top:28px">안에 넣은 블록을 정한 횟수만큼 다시 실행합니다.</p>
+    <p class="cf-lead" data-step="1" data-motion="rise" style="margin-top:36px"><span class="cf-tag">예</span>&nbsp; 4번 반복 = 같은 두 블록을 4번</p>
+  </div>
+  <div class="cf-panel" style="justify-self:start;zoom:1.3">
+    <div class="cf-panel-head"><span>반복 블록 하나</span><span>×4</span></div>
+    <ol class="cf-script"><li class="cf-loopbox"><div class="cf-blk loop"><b class="cf-val ">4</b> 번 반복하기</div>
+<div class="cf-arm"></div><ol class="cf-script"><li class="cf-blk move">앞으로 <b class="cf-val ">10</b> cm 가기</li><li class="cf-blk turn">왼쪽으로 <b class="cf-val ">90</b> 도 돌기</li></ol><div class="cf-blk loop foot"></div></li></ol>
+  </div>
+</div>
+<aside class="bm-notes"><p>반복 블록은 입이 벌어진 모양이에요. 입 안에 넣은 블록만 반복됩니다.</p><p data-at="1">자주 하는 실수: 돌기 블록을 입 밖에 두면 한 번만 돕니다.</p></aside>
+</section>
+<section class="bm-scene" id="run" data-layout="sequence" data-time="5">
+<p class="cf-kick"><b>실행</b> › 한 블록씩 따라가기</p>
+<div class="cf-runner cf-run" data-poses="150,450,0; 450,450,0; 450,450,-90; 450,150,-90; 450,150,-180; 150,150,-180; 150,150,-270; 150,450,-270; 150,450,-360">
+  <div class="cf-panel"><div class="cf-panel-head"><span>펼친 코드</span><span>8블록</span></div>
+    <ol class="cf-script"><li class="cf-blk start">시작하기를 클릭했을 때</li><li class="cf-blk move" data-line="1" data-focus="1">앞으로 <b class="cf-val ">10</b> cm 가기</li><li class="cf-blk turn" data-line="2" data-focus="2">왼쪽으로 <b class="cf-val ">90</b> 도 돌기</li><li class="cf-blk move" data-line="3" data-focus="3">앞으로 <b class="cf-val ">10</b> cm 가기</li><li class="cf-blk turn" data-line="4" data-focus="4">왼쪽으로 <b class="cf-val ">90</b> 도 돌기</li><li class="cf-blk move" data-line="5" data-focus="5">앞으로 <b class="cf-val ">10</b> cm 가기</li><li class="cf-blk turn" data-line="6" data-focus="6">왼쪽으로 <b class="cf-val ">90</b> 도 돌기</li><li class="cf-blk move" data-line="7" data-focus="7">앞으로 <b class="cf-val ">10</b> cm 가기</li><li class="cf-blk turn" data-line="8" data-focus="8">왼쪽으로 <b class="cf-val ">90</b> 도 돌기</li></ol></div>
+  <div>
+    <div class="cf-head" style="margin-bottom:28px"><h2>한 블록씩 실행</h2></div>
+    <div class="cf-stage "><svg viewBox="0 0 600 600" aria-hidden="true">
+<defs><pattern id="cfg2" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" class="g"/></pattern>
+<pattern id="cfg2M" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" class="g major"/></pattern></defs>
+<rect width="600" height="600" fill="url(#cfg2)"/><rect width="600" height="600" fill="url(#cfg2M)"/>
+<path class="cf-path" pathLength="1" data-seg="1" d="M150 450 H450"/><path class="cf-path" pathLength="1" data-seg="3" d="M450 450 V150"/><path class="cf-path" pathLength="1" data-seg="5" d="M450 150 H150"/><path class="cf-path" pathLength="1" data-seg="7" d="M150 150 V450"/><circle class="cf-origin" cx="150" cy="450" r="8"/><g class="cf-bot"><rect class="body" x="-28" y="-28" width="56" height="56" rx="14"/>
+<circle class="eye" cx="13" cy="-11" r="6"/><circle class="eye" cx="13" cy="11" r="6"/><circle class="pen" r="7"/></g></svg><span class="cf-stage-cap">1칸 = 1 cm</span></div>
+  </div>
+</div>
+<aside class="bm-notes"><p>→를 누를 때마다 블록 하나가 실행됩니다. 노란 블록이 지금 하는 일이에요.</p>
+<p data-at="1">"앞으로 10cm. 로봇이 어디까지 갔나요?"</p><p data-at="2">"돌기는 선을 긋지 않아요. 방향만 바뀝니다."</p>
+<p data-at="4">"지금 로봇 얼굴은 어느 쪽을 보고 있나요?" 예상 반응: 왼쪽.</p><p data-at="8">"같은 두 블록이 몇 번 나왔나요?" → 4번. 다음 장의 반복으로 이어 가기.</p></aside>
+</section>
+<section class="bm-scene" id="fold" data-layout="compare" data-time="3">
+<p class="cf-kick"><b>비교</b> › 펼친 코드와 반복 코드</p>
+<h2>같은 그림, 다른 길이</h2>
+<div class="cf-two">
+  <div><div class="cf-colhead"><b>펼친 코드</b><span class="cf-count"><em>8</em> 블록</span></div>
+    <div class="cf-panel"><ol class="cf-script" style="gap:4px;zoom:.8"><li class="cf-blk move">앞으로 <b class="cf-val ">10</b> cm</li><li class="cf-blk turn">왼쪽 <b class="cf-val ">90</b> 도</li><li class="cf-blk move">앞으로 <b class="cf-val ">10</b> cm</li><li class="cf-blk turn">왼쪽 <b class="cf-val ">90</b> 도</li><li class="cf-blk move">앞으로 <b class="cf-val ">10</b> cm</li><li class="cf-blk turn">왼쪽 <b class="cf-val ">90</b> 도</li><li class="cf-blk move">앞으로 <b class="cf-val ">10</b> cm</li><li class="cf-blk turn">왼쪽 <b class="cf-val ">90</b> 도</li></ol></div></div>
+  <div class="cf-eq" data-step="1">=</div>
+  <div><div class="cf-colhead"><b>반복 코드</b><span class="cf-count"><em>3</em> 블록</span></div>
+    <div class="cf-panel"><ol class="cf-script"><li class="cf-loopbox"><div class="cf-blk loop"><b class="cf-val ">4</b> 번 반복하기</div>
+<div class="cf-arm"></div><ol class="cf-script"><li class="cf-blk move">앞으로 <b class="cf-val ">10</b> cm</li><li class="cf-blk turn">왼쪽 <b class="cf-val ">90</b> 도</li></ol><div class="cf-blk loop foot"></div></li></ol></div>
+    <div class="cf-result" data-step="1" data-motion="rise"><div class="cf-stage cf-mini"><svg viewBox="0 0 600 600" aria-hidden="true">
+<defs><pattern id="cfg3" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" class="g"/></pattern>
+<pattern id="cfg3M" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" class="g major"/></pattern></defs>
+<rect width="600" height="600" fill="url(#cfg3)"/><rect width="600" height="600" fill="url(#cfg3M)"/>
+<path class="cf-path" d="M150 450 H450 V150 H150 V450"/></svg></div><span>둘 다 같은 정사각형</span></div></div>
+</div>
+<aside class="bm-notes"><p>왼쪽과 오른쪽 중 어느 쪽이 고치기 쉬울까요? 10을 20으로 바꾸려면 왼쪽은 4군데, 오른쪽은 1군데.</p><p data-at="1">결과가 같다는 것을 확인한 뒤 블록 수를 비교합니다.</p></aside>
+</section>
+<section class="bm-scene" id="angle" data-layout="number" data-time="3">
+<p class="cf-kick"><b>숫자</b> › 도는 각도</p>
+<div class="cf-num">
+  <div><p class="bm-big">90<sup>°</sup></p>
+    <ol class="cf-script" style="margin-top:36px"><li class="cf-blk turn">왼쪽으로 <b class="cf-val ">90</b> 도 돌기</li></ol></div>
+  <div>
+    <p class="cf-calc" data-step="1" data-motion="rise">360° ÷ <span>4</span>번 = 90°</p>
+    <p class="cf-calc alt" data-step="2" data-motion="rise" style="margin-top:30px">삼각형: 360° ÷ <span>3</span>번 = 120°</p>
+    <div data-step="2" data-motion="grow" style="margin-top:24px;width:300px"><div class="cf-stage "><svg viewBox="0 0 600 600" aria-hidden="true">
+<defs><pattern id="cfg4" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" class="g"/></pattern>
+<pattern id="cfg4M" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" class="g major"/></pattern></defs>
+<rect width="600" height="600" fill="url(#cfg4)"/><rect width="600" height="600" fill="url(#cfg4M)"/>
+<path class="cf-path" d="M120 470 H420 L270 210.2 Z"/></svg></div></div>
+  </div>
+</div>
+<aside class="bm-notes"><p>한 바퀴는 360°. 네 번 돌아서 제자리로 오려면 한 번에 몇 도?</p><p data-at="1">계산식은 학생이 먼저 말하게 한 뒤 보여 줍니다.</p><p data-at="2">"삼각형은?" 학년에 따라 여기서 멈춰도 됩니다.</p></aside>
+</section>
+<section class="bm-scene" id="bug" data-layout="evidence" data-time="4">
+<p class="cf-kick"><b>디버깅</b> › 닫히지 않는 네모</p>
+<div class="bm-cols">
+  <div class="cf-stage "><svg viewBox="0 0 600 600" aria-hidden="true">
+<defs><pattern id="cfg5" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" class="g"/></pattern>
+<pattern id="cfg5M" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" class="g major"/></pattern></defs>
+<rect width="600" height="600" fill="url(#cfg5)"/><rect width="600" height="600" fill="url(#cfg5M)"/>
+<path class="cf-ghost" d="M150 450 H450 V150 H150 V450"/><path class="cf-path" d="M150 450 L450 450 L502.1 154.6 L220.2 52 L70.2 311.8"/><circle class="cf-origin" cx="150" cy="450" r="8"/><g class="cf-bot" style="transform:translate(70.2px,311.8px) rotate(-240deg)"><rect class="body" x="-28" y="-28" width="56" height="56" rx="14"/>
+<circle class="eye" cx="13" cy="-11" r="6"/><circle class="eye" cx="13" cy="11" r="6"/><circle class="pen" r="7"/></g><g data-step="1"><circle class="cf-gap" cx="110" cy="381" r="96"/></g></svg><span class="cf-stage-cap">점선: 원래 그리려던 정사각형</span></div>
+  <div class="cf-read">
+    <h2>버그 찾기</h2><dl class="cf-read">
+    <div><dt>보이는 것</dt><dd>마지막 선이 시작점에 닿지 않음</dd></div>
+    <div data-step="2" data-motion="rise"><dt>원인</dt><dd><ol class="cf-script"><li class="cf-blk turn">왼쪽으로 <b class="cf-val bug">80</b> 도 돌기</li></ol></dd></div>
+    <div data-step="3" data-motion="rise"><dt>고치기</dt><dd><ol class="cf-script"><li class="cf-blk turn">왼쪽으로 <b class="cf-val fix">90</b> 도 돌기</li></ol></dd></div>
+  </dl></div>
+</div>
+<aside class="bm-notes"><p>그림부터 보게 합니다. "어디가 이상한가요?"</p><p data-at="1">틈을 짚기. 예상 반응: "덜 돌았어요."</p><p data-at="2">숫자 하나만 틀려도 그림 전체가 바뀝니다.</p><p data-at="3">고칠 때는 한 번에 한 숫자만.</p></aside>
+</section>
+<section class="bm-scene" id="predict" data-layout="split" data-time="4">
+<p class="cf-kick"><b>예상</b> › 그리기 전에 먼저 그려 보기</p>
+<div class="bm-cols" style="--left:5fr;--right:7fr">
+  <div><h2>예상과 실행</h2>
+    <div class="cf-panel" style="margin-top:36px;width:max-content"><ol class="cf-script"><li class="cf-blk move">앞으로 <b class="cf-val ">10</b> cm 가기</li><li class="cf-blk turn">왼쪽으로 <b class="cf-val ">90</b> 도 돌기</li><li class="cf-blk move">앞으로 <b class="cf-val ">8</b> cm 가기</li></ol></div></div>
+  <div class="cf-pr">
+    <figure><figcaption><b>예상</b> · 종이에 먼저</figcaption><div class="cf-stage "><svg viewBox="0 0 600 600" aria-hidden="true">
+<defs><pattern id="cfg6" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" class="g"/></pattern>
+<pattern id="cfg6M" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" class="g major"/></pattern></defs>
+<rect width="600" height="600" fill="url(#cfg6)"/><rect width="600" height="600" fill="url(#cfg6M)"/>
+<path class="cf-ghost" d="M150 330 H450 V570"/><circle class="cf-origin" cx="150" cy="330" r="8"/></svg></div></figure>
+    <figure data-step="1" data-motion="grow"><figcaption><b>실행</b> · 로봇이 그린 선</figcaption><div class="cf-stage "><svg viewBox="0 0 600 600" aria-hidden="true">
+<defs><pattern id="cfg7" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" class="g"/></pattern>
+<pattern id="cfg7M" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" class="g major"/></pattern></defs>
+<rect width="600" height="600" fill="url(#cfg7)"/><rect width="600" height="600" fill="url(#cfg7M)"/>
+<path class="cf-path" d="M150 330 H450 V90"/><circle class="cf-origin" cx="150" cy="330" r="8"/><g class="cf-bot" style="transform:translate(450px,90px) rotate(-90deg)"><rect class="body" x="-28" y="-28" width="56" height="56" rx="14"/>
+<circle class="eye" cx="13" cy="-11" r="6"/><circle class="eye" cx="13" cy="11" r="6"/><circle class="pen" r="7"/></g></svg></div></figure>
+  </div>
+</div>
+<aside class="bm-notes"><p>실행 버튼을 누르기 전에 활동지에 선을 먼저 그리게 합니다.</p><p data-at="1">예상은 아래로, 실행은 위로. "왼쪽으로 돌면 로봇 얼굴은 어느 쪽?" 어느 블록에서 달라졌는지 표시하게 합니다.</p></aside>
+</section>
+<section class="bm-scene" id="star" data-layout="activity" data-time="8">
+<p class="cf-kick"><b>실습</b> › 짝과 함께 · 8분</p>
+<div class="bm-cols">
+  <div><h2>실습: 별 그리기</h2>
+    <div class="cf-panel" style="margin-top:32px;width:max-content"><ol class="cf-script"><li class="cf-blk start">시작하기를 클릭했을 때</li>
+      <li class="cf-loopbox"><div class="cf-blk loop"><b class="cf-val blank has-ans">00<span class="cf-ans" data-step="1">5</span></b> 번 반복하기</div><div class="cf-arm"></div>
+      <ol class="cf-script"><li class="cf-blk move">앞으로 <b class="cf-val ">12</b> cm 가기</li><li class="cf-blk turn">오른쪽으로 <b class="cf-val blank has-ans">00<span class="cf-ans" data-step="1">144</span></b> 도 돌기</li></ol><div class="cf-blk loop foot"></div></li></ol></div>
+    <ul class="cf-checks"><li>빈칸 두 개를 채운다</li><li>예상 그림을 먼저 그린다</li><li>실행하고, 틀리면 숫자 하나만 바꾼다</li></ul></div>
+  <div class="cf-stage "><svg viewBox="0 0 600 600" aria-hidden="true">
+<defs><pattern id="cfg8" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" class="g"/></pattern>
+<pattern id="cfg8M" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" class="g major"/></pattern></defs>
+<rect width="600" height="600" fill="url(#cfg8)"/><rect width="600" height="600" fill="url(#cfg8M)"/>
+<path class="cf-ghost" d="M120 230 L480 230 L188.8 441.6 L300 99.2 L411.2 441.6 Z"/></svg><span class="cf-stage-cap">목표 그림</span></div>
+</div>
+<aside class="bm-notes"><p>힌트 순서: 꼭짓점 수 → 반복 횟수, 그다음 각도.</p><p>각도가 어려우면 72°로 먼저 돌려 보게 하세요(오각형이 나옵니다).</p><p data-at="1">정답 공개: 5번, 144°. 720° ÷ 5 = 144°.</p></aside>
+</section>
+<section class="bm-scene cf-board" id="hold" data-layout="pause" data-time="1">
+<p class="cf-kick"><b>멈춤</b> › 다음 활동 전</p>
+<h2>잠깐 멈춤</h2>
+<p><span class="cf-hold"><i></i>로봇 내려놓기</span></p>
+<p class="cf-lead" style="margin-inline:auto">손을 떼고 화면을 봅니다</p>
+<aside class="bm-notes"><p>로봇을 책상에 내려놓을 때까지 기다린 뒤 다음 설명을 시작합니다.</p></aside>
+</section>
+</main>
+<script src="../../deck-runtime.js"></script>
+<script src="pack.js"></script>
+</body>
+</html>

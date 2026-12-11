@@ -254,8 +254,23 @@ html.bm-editing .bm-edit-bar { display: flex; }
 html.bm-editing [data-bm-editable] { outline: 2px dashed rgba(255, 170, 0, .55); outline-offset: 6px; cursor: text; }
 html.bm-editing [data-bm-editable]:focus { outline: 3px solid #ffaa00; background: rgba(255, 210, 74, .12); }
 
+/* ---------- Teacher notes, presenter helpers ---------- */
+.bm-notes { display: none !important; }
+html.bm-view .bm-controls, html.bm-view .bm-edit-bar { display: none !important; }
+html.bm-view { --bm-dur: 0ms; }
+.bm-blackout { position: fixed; inset: 0; z-index: 70; background: #000; display: none; }
+html.bm-black .bm-blackout { display: block; }
+.bm-laser {
+  position: absolute; z-index: 40; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; background: rgba(255, 40, 40, .9);
+  box-shadow: 0 0 0 8px rgba(255, 40, 40, .25), 0 0 28px 8px rgba(255, 40, 40, .45);
+  pointer-events: none; opacity: 0; transition: opacity 120ms;
+}
+.bm-laser.is-on { opacity: 1; }
+html.bm-pointing, html.bm-pointing * { cursor: none !important; }
+
 @media print {
-  .bm-controls, .bm-edit-bar { display: none !important; }
+  .bm-controls, .bm-edit-bar, .bm-blackout, .bm-laser { display: none !important; }
   html.bm-js, html.bm-js body { height: auto; overflow: visible; background: #fff; }
   html.bm-js .bm-deck { position: static; transform: none; width: auto; height: auto; }
   html.bm-js .bm-scene { position: relative; opacity: 1; visibility: visible; height: auto; min-height: 0; break-after: page; }

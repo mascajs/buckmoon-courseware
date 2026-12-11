@@ -1,6 +1,6 @@
 # Optional presenter capabilities for HTML decks
 
-Every HTML deck already includes navigation, fullscreen, and typo-edit mode with edited-copy export from the shared runtime ([html-deck-runtime.md](html-deck-runtime.md)). Use this reference only when the approved deliverables need more: a separate teacher view, editing beyond text, asset adjustment, or motion control.
+Every HTML deck already includes navigation, fullscreen, typo-edit mode with edited-copy export, and the presenter window (notes, next preview, timer and pace, laser, black screen) from the shared runtime ([html-deck-runtime.md](html-deck-runtime.md)). Use this reference only when the approved deliverables need more: a separate teacher view, editing beyond text, asset adjustment, or motion control.
 
 Implement the selected capabilities against the current deck's own structure. Do not force a previous project's selectors, dimensions, keyboard shortcuts, or storage scheme onto a new deck.
 
@@ -14,7 +14,7 @@ Choose only the capabilities the user needs:
 - **Asset adjustment** — replace or reposition an image only when classroom use genuinely needs it.
 - **Motion control** — pause, reduce, replay, or jump to a stable final state.
 
-Document the selected controls in the project record. Do not add a toolbar merely because the starter bundle contains one.
+Document the selected controls in the project record. Do not add a toolbar merely because a pack sample contains one.
 
 ## Information separation
 
@@ -34,7 +34,7 @@ Create a small adapter between the deck and the chosen presenter capabilities. T
 - note identifiers that remain stable when slides are reordered;
 - the configured stage size and responsive scale.
 
-Do not depend on identifiers or functions copied from a previous case. If the starter assets assume different names or dimensions, change the adapter or the assets in the private build rather than reshaping the lesson deck around them.
+Do not depend on identifiers or functions copied from a previous case. If the pack assets assume different names or dimensions, change the adapter or the assets in the private build rather than reshaping the lesson deck around them.
 
 ## Editing and storage
 
