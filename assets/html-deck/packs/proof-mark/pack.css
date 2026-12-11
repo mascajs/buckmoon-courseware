@@ -1,0 +1,124 @@
+/* BuckMoon pack · 첨삭 교정지 (proof-mark)
+   Device: a manuscript sheet under a red pen. Each advance makes one correction:
+   strike, insert, circle, margin note. Students watch a sentence get better mark by mark.
+   Load after deck-runtime.css. Change colors and fonts only through the tokens below. */
+:root {
+  --pm-desk: #ece6da;        /* desk behind the sheet */
+  --pm-sheet: #fffdf7;       /* manuscript paper */
+  --pm-line: #e6dcc8;        /* ruled lines */
+  --pm-margin: #e9b8b0;      /* margin rule */
+  --pm-ink: #23201b;
+  --pm-ink-2: #5a5348;
+  --pm-ink-3: #8f8676;
+  --pm-board: #2a2620;       /* statement and pause scenes */
+  --pm-on-board: #f4efe4;
+  /* meanings — keep these roles when re-coloring */
+  --pm-red: #d23a2a;         /* the teacher's correction */
+  --pm-good: #2f7d57;        /* kept as is, well done */
+  --pm-hi: #fff0a8;          /* the part to look at */
+  --pm-font-title: "Paperlogy", "Pretendard", "Malgun Gothic", sans-serif;
+  --pm-font-body: "Paperlogy", "Pretendard", "Malgun Gothic", sans-serif;
+  --pm-font-hand: "Paperlogy", "Malgun Gothic", sans-serif;
+  --pm-font-mono: "D2Coding", "Consolas", "Paperlogy", "Malgun Gothic", monospace;
+
+  --bm-paper: var(--pm-desk);
+  --bm-ink: var(--pm-ink);
+  --bm-muted: var(--pm-ink-2);
+  --bm-accent: var(--pm-red);
+  --bm-rule: var(--pm-line);
+  --bm-backdrop: #15130f;
+  --bm-font-body: var(--pm-font-body);
+  --bm-font-title: var(--pm-font-title);
+  --bm-title-size: 76px;
+  --bm-body-size: 32px;
+  --bm-pad-x: 128px;
+  --bm-pad-y: 120px;
+}
+.pm .bm-scene { background: var(--pm-desk); }
+.pm .bm-scene.pm-board { background: var(--pm-board); color: var(--pm-on-board); }
+.pm .bm-scene h1, .pm .bm-scene h2 { letter-spacing: -0.035em; font-weight: 700; }
+.pm-kick { position: absolute; left: var(--bm-pad-x); top: 56px; font: 500 22px/1 var(--pm-font-mono); color: var(--pm-ink-3); }
+.pm-kick b { color: var(--pm-red); font-weight: 600; }
+.pm-board .pm-kick { color: rgba(244,239,228,.5); }
+.pm-lead { font-size: 30px; line-height: 1.55; color: var(--pm-ink-2); max-width: 26em; }
+.pm-board .pm-lead { color: rgba(244,239,228,.72); }
+
+/* the sheet: ruled paper with a red margin rule */
+.pm-sheet { --pm-top: 40px; position: relative; background-color: var(--pm-sheet); padding: var(--pm-top) 56px 44px 104px;
+  background-image: linear-gradient(90deg, transparent 76px, var(--pm-margin) 76px 78px, transparent 78px),
+    repeating-linear-gradient(transparent 0 71px, var(--pm-line) 71px 72px);
+  background-position: 0 0, 0 var(--pm-top);
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 24px 50px rgba(60,45,20,.12); }
+.pm-sheet p { font-size: 38px; line-height: 72px; margin: 0; }
+.pm-sheet.sm p { font-size: 30px; line-height: 60px; }
+.pm-sheet.sm { background-position: 0 0, 0 var(--pm-top); background-image: linear-gradient(90deg, transparent 76px, var(--pm-margin) 76px 78px, transparent 78px), repeating-linear-gradient(transparent 0 59px, var(--pm-line) 59px 60px); }
+.pm-name { position: absolute; right: 40px; top: 16px; font: 500 20px/1 var(--pm-font-mono); color: var(--pm-ink-3); }
+
+/* marks — each becomes visible at its own step (the runtime's data-step) */
+.pm-del { position: relative; }
+.pm-del::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 4px; background: var(--pm-red); border-radius: 2px; transform-origin: left; transform: scaleX(0); transition: transform 360ms cubic-bezier(.3,.7,.2,1); }
+.pm-del.is-shown::after { transform: scaleX(1); }
+.pm-del.is-shown { color: var(--pm-ink-3); }
+.pm-ins { white-space: nowrap; }
+.pm-ins > span { color: var(--pm-red); font-weight: 700; border-bottom: 3px solid var(--pm-red); margin: 0 .12em; }
+.pm-ins::before { content: "∨"; color: var(--pm-red); font-weight: 700; font-size: .6em; vertical-align: .9em; margin-left: .1em; }
+.pm-ring { position: relative; }
+.pm-ring::after { content: ""; position: absolute; inset: -6px -12px; border: 3.5px solid var(--pm-red); border-radius: 50%; transform: rotate(-2deg); }
+.pm-under { text-decoration: underline 4px var(--pm-red); text-underline-offset: 10px; }
+.pm-wave { text-decoration: underline wavy 3px var(--pm-red); text-underline-offset: 10px; }
+.pm-hl { background: linear-gradient(transparent 55%, var(--pm-hi) 55%); }
+.pm-good { color: var(--pm-good); }
+.pm-tick::after { content: " ✓"; color: var(--pm-good); font-weight: 700; }
+.pm-note { position: absolute; color: var(--pm-red); font: 700 28px/1.3 var(--pm-font-hand); max-width: 9em; transform: rotate(-3deg); }
+.pm-note::before { content: ""; position: absolute; }
+.pm-stamp { display: inline-block; color: var(--pm-red); border: 4px solid var(--pm-red); border-radius: 50%; padding: 18px 22px; font: 700 30px/1 var(--pm-font-hand); transform: rotate(-12deg); }
+
+/* ---------- layouts ---------- */
+.pm [data-layout="cover"] .pm-cover { display: grid; grid-template-columns: minmax(0,1fr) 880px; gap: 80px; align-items: center; }
+.pm [data-layout="cover"] h1 { font-size: 132px; line-height: 1.06; }
+.pm-sub { margin-top: 34px; font: 500 30px/1.4 var(--pm-font-mono); color: var(--pm-ink-2); }
+.pm [data-layout="statement"].pm-board h2 { --bm-title-size: 100px; color: var(--pm-on-board); max-width: none; }
+.pm-marks { display: flex; gap: 64px; margin-top: 30px; justify-content: center; font-size: 36px; }
+.pm-marks > span { white-space: nowrap; display: inline-flex; flex-direction: column; align-items: center; gap: 14px; }
+.pm-marks small { font: 500 22px/1 var(--pm-font-mono); color: rgba(244,239,228,.55); }
+.pm-board .pm-del::after { background: #ff7563; }
+.pm-board .pm-ring::after { border-color: #ff7563; }
+.pm-board .pm-ins > span, .pm-board .pm-ins::before { color: #ff7563; }
+.pm [data-layout="define"] .bm-cols { grid-template-columns: minmax(0,5fr) minmax(0,7fr); align-items: center; }
+.pm [data-layout="sequence"] .pm-seq { display: grid; grid-template-columns: 380px minmax(0,1fr); gap: 72px; align-items: center; }
+.pm-steps { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 16px; font-size: 28px; color: var(--pm-ink-3); }
+.pm-steps b { color: var(--pm-red); font: 700 22px/1 var(--pm-font-mono); margin-right: 12px; }
+.pm-steps .is-focus { color: var(--pm-ink); }
+html.bm-js .pm .bm-scene.is-focusing .pm-sheet [data-step].is-shown:not(.is-focus) { opacity: 1; }
+.pm [data-layout="compare"] .bm-cols > * { border-top: 0; padding-top: 0; }
+.pm-colhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+.pm-colhead b { font-size: 36px; }
+.pm-colhead span { font: 600 22px/1 var(--pm-font-mono); color: var(--pm-ink-3); }
+.pm [data-layout="number"] .pm-num { display: grid; grid-template-columns: minmax(0,1fr) 820px; gap: 80px; align-items: center; }
+.pm [data-layout="number"] .bm-big { font: 700 380px/0.85 var(--pm-font-title); letter-spacing: -0.06em; color: var(--pm-red); }
+.pm [data-layout="number"] .bm-big small { font-size: .28em; color: var(--pm-ink); margin-left: 14px; letter-spacing: -0.02em; }
+.pm [data-layout="evidence"] .bm-cols { grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 72px; align-items: center; }
+.pm-read { display: grid; gap: 28px; margin: 0; }
+.pm-read dt { font: 600 22px/1 var(--pm-font-mono); color: var(--pm-ink-3); margin-bottom: 10px; }
+.pm-read dd { margin: 0; font-size: 32px; line-height: 1.45; }
+.pm [data-layout="split"] .bm-cols { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 56px; align-items: center; }
+.pm [data-layout="activity"] .bm-cols { grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 72px; align-items: center; }
+.pm-checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; font-size: 30px; }
+.pm-checks li::before { content: ""; display: inline-block; width: 26px; height: 26px; margin-right: 16px; vertical-align: -3px; border: 3px solid var(--pm-ink); }
+.pm-gap { display: inline-block; min-width: 4em; border-bottom: 3px dashed var(--pm-ink-3); }
+.pm [data-layout="pause"].pm-board h2 { color: var(--pm-on-board); --bm-title-size: 92px; }
+
+@media print { .pm-del::after { transform: scaleX(1) !important; } }
+
+/* motion "mark": the words stay; only the red pen mark appears at its step */
+html.bm-js .pm [data-step][data-motion="mark"] { opacity: 1; visibility: visible; transform: none; }
+html.bm-js .pm [data-motion="mark"].pm-ring::after { opacity: 0; transform: rotate(-2deg) scale(1.25); transition: opacity 260ms, transform 360ms cubic-bezier(.3,.7,.2,1); }
+html.bm-js .pm [data-motion="mark"].pm-ring.is-shown::after { opacity: 1; transform: rotate(-2deg); }
+html.bm-js .pm [data-motion="mark"].pm-ins > span, html.bm-js .pm [data-motion="mark"].pm-ins::before { opacity: 0; transition: opacity 260ms; }
+html.bm-js .pm [data-motion="mark"].pm-ins.is-shown > span, html.bm-js .pm [data-motion="mark"].pm-ins.is-shown::before { opacity: 1; }
+html.bm-js .pm [data-motion="mark"].pm-wave, html.bm-js .pm [data-motion="mark"].pm-under { text-decoration-color: transparent; transition: text-decoration-color 300ms; }
+html.bm-js .pm [data-motion="mark"].pm-wave.is-shown, html.bm-js .pm [data-motion="mark"].pm-under.is-shown { text-decoration-color: var(--pm-red); }
+html.bm-js .pm .pm-del:not([data-step])::after { transform: scaleX(1); }
+html.bm-js .pm .pm-del:not([data-step]) { color: var(--pm-ink-3); }
+html.bm-js .pm [data-motion="mark"].pm-ins:not(.is-shown) { display: none; }
+@media print { html.bm-js .pm .pm-ins { display: inline !important; } }

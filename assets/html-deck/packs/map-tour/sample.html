@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견본 · 지도 탐험</title>
+<!-- BuckMoon pack sample: map-tour. The town (솔내시) and its numbers are fictional. Copy the structure and the device, not this content. -->
+<link rel="stylesheet" href="../../deck-runtime.css">
+<link rel="stylesheet" href="pack.css">
+</head>
+<body>
+<main class="bm-deck mt" data-deck-id="buckmoon-pack-map-tour-sample">
+<section class="bm-scene" id="cover" data-layout="cover" data-time="1">
+<div class="mt-map" data-cams="610,470,1.15"><svg viewBox="0 0 1600 900" aria-hidden="true">
+<path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/>
+<path class="hill" d="M220 200 C300 120 400 150 420 240 C430 300 300 330 240 290 Z"/>
+<path class="river" d="M330 260 C430 360 560 380 640 470 C720 560 900 620 1060 650 C1160 670 1220 700 1300 780"/>
+<path class="road" d="M520 330 L660 410 L820 440 L930 500 L1250 650"/><path class="road" d="M770 575 L820 440 L900 250"/><path class="road" d="M930 500 L1340 540"/>
+<text class="sea-lbl" x="1180" y="120">솔내 바다</text>
+<circle class="zone" cx="840" cy="480" r="190"/><g class="place"><circle cx="300" cy="230" r="13"/><text x="322" y="238">뒷산</text></g><g class="place"><circle cx="520" cy="330" r="13"/><text x="542" y="338">솔내초</text></g><g class="place"><circle cx="660" cy="410" r="13"/><text x="682" y="418">도서관</text></g><g class="place here"><circle cx="820" cy="440" r="13"/><text x="842" y="448">시청</text></g><g class="place"><circle cx="930" cy="500" r="13"/><text x="952" y="508">솔내시장</text></g><g class="place"><circle cx="770" cy="575" r="13"/><text x="792" y="583">솔내역</text></g><g class="place"><circle cx="1250" cy="650" r="13"/><text x="1272" y="658">항구</text></g><g class="place"><circle cx="1340" cy="540" r="13"/><text x="1362" y="548">바닷가 마을</text></g></svg></div>
+<div class="mt-card"><p class="mt-coord" style="margin:0 0 18px">사회 · 4학년 · 우리 고장</p><h1>중심지<br>탐험</h1><p class="mt-sub">솔내시 지도 한 장으로</p></div>
+<aside class="bm-notes"><p>솔내시라는 가상의 고장 지도 한 장으로 중심지가 어디고 왜 생기는지 찾아갑니다.</p></aside>
+</section>
+<section class="bm-scene mt-night" id="q" data-layout="statement" data-time="2">
+<div class="mt-map" data-cams="800,450,1"><svg viewBox="0 0 1600 900" aria-hidden="true">
+<path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/>
+<path class="hill" d="M220 200 C300 120 400 150 420 240 C430 300 300 330 240 290 Z"/>
+<path class="river" d="M330 260 C430 360 560 380 640 470 C720 560 900 620 1060 650 C1160 670 1220 700 1300 780"/>
+<path class="road" d="M520 330 L660 410 L820 440 L930 500 L1250 650"/><path class="road" d="M770 575 L820 440 L900 250"/><path class="road" d="M930 500 L1340 540"/>
+<text class="sea-lbl" x="1180" y="120">솔내 바다</text>
+<g class="place"><circle cx="300" cy="230" r="13"/><text x="322" y="238">뒷산</text></g><g class="place"><circle cx="520" cy="330" r="13"/><text x="542" y="338">솔내초</text></g><g class="place"><circle cx="660" cy="410" r="13"/><text x="682" y="418">도서관</text></g><g class="place"><circle cx="820" cy="440" r="13"/><text x="842" y="448">시청</text></g><g class="place"><circle cx="930" cy="500" r="13"/><text x="952" y="508">솔내시장</text></g><g class="place"><circle cx="770" cy="575" r="13"/><text x="792" y="583">솔내역</text></g><g class="place"><circle cx="1250" cy="650" r="13"/><text x="1272" y="658">항구</text></g><g class="place"><circle cx="1340" cy="540" r="13"/><text x="1362" y="548">바닷가 마을</text></g></svg></div>
+<p class="mt-kick"><b>질문</b> · 오늘 찾을 것</p>
+<h2>사람이 모이는 곳</h2>
+<p class="mt-lead" data-step="1" data-motion="rise" style="margin-inline:auto">솔내시 사람들은 장 보러, 일 보러 어디로 갈까요?</p>
+<aside class="bm-notes"><p>지도를 흐리게 깔아 둔 채 질문만 던집니다. 답은 다음 장부터.</p></aside>
+</section>
+<section class="bm-scene" id="center" data-layout="define" data-time="3">
+<div class="mt-map" data-cams="800,450,1; 1000,480,2"><svg viewBox="0 0 1600 900" aria-hidden="true">
+<path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/>
+<path class="hill" d="M220 200 C300 120 400 150 420 240 C430 300 300 330 240 290 Z"/>
+<path class="river" d="M330 260 C430 360 560 380 640 470 C720 560 900 620 1060 650 C1160 670 1220 700 1300 780"/>
+<path class="road" d="M520 330 L660 410 L820 440 L930 500 L1250 650"/><path class="road" d="M770 575 L820 440 L900 250"/><path class="road" d="M930 500 L1340 540"/>
+<text class="sea-lbl" x="1180" y="120">솔내 바다</text>
+<g data-step="1" data-motion="grow"><circle class="zone" cx="840" cy="480" r="190"/></g><g class="place"><circle cx="300" cy="230" r="13"/><text x="322" y="238">뒷산</text></g><g class="place"><circle cx="520" cy="330" r="13"/><text x="542" y="338">솔내초</text></g><g class="place"><circle cx="660" cy="410" r="13"/><text x="682" y="418">도서관</text></g><g class="place here"><circle cx="820" cy="440" r="13"/><text x="842" y="448">시청</text></g><g class="place"><circle cx="930" cy="500" r="13"/><text x="952" y="508">솔내시장</text></g><g class="place"><circle cx="770" cy="575" r="13"/><text x="792" y="583">솔내역</text></g><g class="place"><circle cx="1250" cy="650" r="13"/><text x="1272" y="658">항구</text></g><g class="place"><circle cx="1340" cy="540" r="13"/><text x="1362" y="548">바닷가 마을</text></g></svg></div><div class="mt-minimap" aria-hidden="true"><svg viewBox="0 0 1600 900"><path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/><rect class="view"/></svg></div>
+<p class="mt-kick"><b>용어</b> · 중심지</p>
+<div class="mt-card" style="align-self:flex-end;margin-top:40px"><h2>중심지</h2><p class="mt-lead">관청, 시장, 역처럼 사람들이 여러 일로 모이는 곳</p>
+<p class="mt-coord" data-step="1" data-motion="rise">→ 주황 점선 안: 시청 · 시장 · 역</p></div>
+<aside class="bm-notes"><p data-at="1">지도가 시청 쪽으로 다가갑니다. 점선 안에 무엇이 모여 있는지 읽게 하기.</p></aside>
+</section>
+<section class="bm-scene" id="tour" data-layout="sequence" data-time="5">
+<div class="mt-map" data-cams="520,330,2.2; 640,400,2.2; 800,440,2.2; 920,490,2.2; 1180,620,1.8"><svg viewBox="0 0 1600 900" aria-hidden="true">
+<path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/>
+<path class="hill" d="M220 200 C300 120 400 150 420 240 C430 300 300 330 240 290 Z"/>
+<path class="river" d="M330 260 C430 360 560 380 640 470 C720 560 900 620 1060 650 C1160 670 1220 700 1300 780"/>
+<path class="road" d="M520 330 L660 410 L820 440 L930 500 L1250 650"/><path class="road" d="M770 575 L820 440 L900 250"/><path class="road" d="M930 500 L1340 540"/>
+<text class="sea-lbl" x="1180" y="120">솔내 바다</text>
+<g data-step="1" data-motion="draw"><path class="route" pathLength="1" d="M520 330 L660 410"/></g><g data-step="2" data-motion="draw"><path class="route" pathLength="1" d="M660 410 L820 440"/></g><g data-step="3" data-motion="draw"><path class="route" pathLength="1" d="M820 440 L930 500"/></g><g data-step="4" data-motion="draw"><path class="route" pathLength="1" d="M930 500 L1250 650"/></g><g class="place"><circle cx="300" cy="230" r="13"/><text x="322" y="238">뒷산</text></g><g class="place here"><circle cx="520" cy="330" r="13"/><text x="542" y="338">솔내초</text></g><g class="place"><circle cx="660" cy="410" r="13"/><text x="682" y="418">도서관</text></g><g class="place"><circle cx="820" cy="440" r="13"/><text x="842" y="448">시청</text></g><g class="place"><circle cx="930" cy="500" r="13"/><text x="952" y="508">솔내시장</text></g><g class="place"><circle cx="770" cy="575" r="13"/><text x="792" y="583">솔내역</text></g><g class="place"><circle cx="1250" cy="650" r="13"/><text x="1272" y="658">항구</text></g><g class="place"><circle cx="1340" cy="540" r="13"/><text x="1362" y="548">바닷가 마을</text></g></svg></div><div class="mt-minimap" aria-hidden="true"><svg viewBox="0 0 1600 900"><path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/><rect class="view"/></svg></div>
+<p class="mt-kick"><b>답사</b> · 솔내초에서 항구까지</p>
+<div class="mt-card" style="align-self:flex-start;margin-top:60px;max-width:560px"><h2>답사 경로</h2>
+<ol class="mt-stops"><li data-focus="1"><b>01</b>도서관 · 책 빌리기</li><li data-focus="2"><b>02</b>시청 · 서류 떼기</li><li data-focus="3"><b>03</b>솔내시장 · 장 보기</li><li data-focus="4"><b>04</b>항구 · 배 타기</li></ol></div>
+<aside class="bm-notes"><p>→ 한 번에 한 곳씩, 지도가 경로를 따라 움직입니다.</p><p data-at="3">"여기까지 오면서 가게가 어떻게 달라졌나요?" 길가의 변화를 묻기.</p></aside>
+</section>
+<section class="bm-scene" id="two" data-layout="compare" data-time="3">
+<div class="mt-map" data-cams="1000,640,1.1"><svg viewBox="0 0 1600 900" aria-hidden="true">
+<path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/>
+<path class="hill" d="M220 200 C300 120 400 150 420 240 C430 300 300 330 240 290 Z"/>
+<path class="river" d="M330 260 C430 360 560 380 640 470 C720 560 900 620 1060 650 C1160 670 1220 700 1300 780"/>
+<path class="road" d="M520 330 L660 410 L820 440 L930 500 L1250 650"/><path class="road" d="M770 575 L820 440 L900 250"/><path class="road" d="M930 500 L1340 540"/>
+<text class="sea-lbl" x="1180" y="120">솔내 바다</text>
+<circle class="zone" cx="840" cy="480" r="190"/><circle class="zone" cx="1330" cy="560" r="130" style="fill:rgba(31,111,181,.18);stroke:#1f6fb5"/><g class="place"><circle cx="300" cy="230" r="13"/><text x="322" y="238">뒷산</text></g><g class="place"><circle cx="520" cy="330" r="13"/><text x="542" y="338">솔내초</text></g><g class="place"><circle cx="660" cy="410" r="13"/><text x="682" y="418">도서관</text></g><g class="place"><circle cx="820" cy="440" r="13"/><text x="842" y="448">시청</text></g><g class="place"><circle cx="930" cy="500" r="13"/><text x="952" y="508">솔내시장</text></g><g class="place"><circle cx="770" cy="575" r="13"/><text x="792" y="583">솔내역</text></g><g class="place"><circle cx="1250" cy="650" r="13"/><text x="1272" y="658">항구</text></g><g class="place"><circle cx="1340" cy="540" r="13"/><text x="1362" y="548">바닷가 마을</text></g></svg></div><div class="mt-minimap" aria-hidden="true"><svg viewBox="0 0 1600 900"><path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/><rect class="view"/></svg></div>
+<p class="mt-kick"><b>비교</b> · 두 곳</p>
+<div class="mt-pair">
+  <div style="border-top-color:#e09a1e"><b style="font-size:36px">시청 주변</b><dl><dt>모이는 까닭</dt><dd>관청 · 시장 · 역</dd><dt>오는 사람</dt><dd>시 전체</dd></dl></div>
+  <div data-step="1" data-motion="rise"><b style="font-size:36px">바닷가 마을</b><dl><dt>모이는 까닭</dt><dd>항구 · 수산물 가게</dd><dt>오는 사람</dt><dd>주로 마을 사람</dd></dl></div>
+</div>
+<aside class="bm-notes"><p>두 곳 모두 사람이 모이지만, 오는 범위가 다릅니다.</p></aside>
+</section>
+<section class="bm-scene" id="bus" data-layout="number" data-time="2">
+<div class="mt-map" data-cams="700,470,2.4"><svg viewBox="0 0 1600 900" aria-hidden="true">
+<path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/>
+<path class="hill" d="M220 200 C300 120 400 150 420 240 C430 300 300 330 240 290 Z"/>
+<path class="river" d="M330 260 C430 360 560 380 640 470 C720 560 900 620 1060 650 C1160 670 1220 700 1300 780"/>
+<path class="road" d="M520 330 L660 410 L820 440 L930 500 L1250 650"/><path class="road" d="M770 575 L820 440 L900 250"/><path class="road" d="M930 500 L1340 540"/>
+<text class="sea-lbl" x="1180" y="120">솔내 바다</text>
+<g data-step="1" data-motion="grow"><path class="route" d="M520 330 L820 440 M900 250 L820 440 M770 575 L820 440 M1340 540 L930 500 L820 440 M300 700 L820 440"/></g><g class="place"><circle cx="300" cy="230" r="13"/><text x="322" y="238">뒷산</text></g><g class="place"><circle cx="520" cy="330" r="13"/><text x="542" y="338">솔내초</text></g><g class="place"><circle cx="660" cy="410" r="13"/><text x="682" y="418">도서관</text></g><g class="place here"><circle cx="820" cy="440" r="13"/><text x="842" y="448">시청</text></g><g class="place"><circle cx="930" cy="500" r="13"/><text x="952" y="508">솔내시장</text></g><g class="place"><circle cx="770" cy="575" r="13"/><text x="792" y="583">솔내역</text></g><g class="place"><circle cx="1250" cy="650" r="13"/><text x="1272" y="658">항구</text></g><g class="place"><circle cx="1340" cy="540" r="13"/><text x="1362" y="548">바닷가 마을</text></g></svg></div><div class="mt-minimap" aria-hidden="true"><svg viewBox="0 0 1600 900"><path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/><rect class="view"/></svg></div>
+<p class="mt-kick"><b>숫자</b> · 시청 앞 정류장</p>
+<div class="mt-card" style="align-self:flex-start;margin-top:40px;max-width:600px"><p class="bm-big">12<small>노선</small></p><p class="mt-lead">시청 앞 정류장을 지나는 버스 노선 수</p>
+<p class="mt-coord" data-step="2" data-motion="rise">바닷가 마을 정류장: 3노선</p></div>
+<aside class="bm-notes"><p>견본용 가상 숫자입니다. 실제 수업에서는 우리 고장 버스 노선 수로 바꿉니다.</p><p data-at="1">길이 모이는 곳에 사람이 모입니다.</p></aside>
+</section>
+<section class="bm-scene" id="why" data-layout="evidence" data-time="4">
+<div class="mt-map" data-cams="950,540,2.4"><svg viewBox="0 0 1600 900" aria-hidden="true">
+<path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/>
+<path class="hill" d="M220 200 C300 120 400 150 420 240 C430 300 300 330 240 290 Z"/>
+<path class="river" d="M330 260 C430 360 560 380 640 470 C720 560 900 620 1060 650 C1160 670 1220 700 1300 780"/>
+<path class="road" d="M520 330 L660 410 L820 440 L930 500 L1250 650"/><path class="road" d="M770 575 L820 440 L900 250"/><path class="road" d="M930 500 L1340 540"/>
+<text class="sea-lbl" x="1180" y="120">솔내 바다</text>
+<g class="place"><circle cx="300" cy="230" r="13"/><text x="322" y="238">뒷산</text></g><g class="place"><circle cx="520" cy="330" r="13"/><text x="542" y="338">솔내초</text></g><g class="place"><circle cx="660" cy="410" r="13"/><text x="682" y="418">도서관</text></g><g class="place"><circle cx="820" cy="440" r="13"/><text x="842" y="448">시청</text></g><g class="place"><circle cx="930" cy="500" r="13"/><text x="952" y="508">솔내시장</text></g><g class="place here"><circle cx="770" cy="575" r="13"/><text x="792" y="583">솔내역</text></g><g class="place"><circle cx="1250" cy="650" r="13"/><text x="1272" y="658">항구</text></g><g class="place"><circle cx="1340" cy="540" r="13"/><text x="1362" y="548">바닷가 마을</text></g></svg></div><div class="mt-minimap" aria-hidden="true"><svg viewBox="0 0 1600 900"><path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/><rect class="view"/></svg></div>
+<p class="mt-kick"><b>근거</b> · 역 앞 시장</p>
+<div class="mt-card" style="align-self:flex-end;margin-top:30px"><h2>역 앞에 시장이 선 까닭</h2>
+<dl class="mt-read"><div><dt>보이는 것</dt><dd>솔내역과 시장이 길 하나 사이</dd></div>
+<div data-step="1" data-motion="rise"><dt>까닭</dt><dd>기차로 오는 사람과 물건이 역에서 내린다</dd></div>
+<div data-step="2" data-motion="rise"><dt>그래서</dt><dd>내리자마자 사고파는 곳이 생겼다</dd></div></dl></div>
+<aside class="bm-notes"><p>지도에서 먼저 "가깝다"를 보고, 까닭을 말로 잇게 합니다.</p></aside>
+</section>
+<section class="bm-scene" id="port" data-layout="split" data-time="3">
+<div class="mt-map" data-cams="1100,600,2.3"><svg viewBox="0 0 1600 900" aria-hidden="true">
+<path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/>
+<path class="hill" d="M220 200 C300 120 400 150 420 240 C430 300 300 330 240 290 Z"/>
+<path class="river" d="M330 260 C430 360 560 380 640 470 C720 560 900 620 1060 650 C1160 670 1220 700 1300 780"/>
+<path class="road" d="M520 330 L660 410 L820 440 L930 500 L1250 650"/><path class="road" d="M770 575 L820 440 L900 250"/><path class="road" d="M930 500 L1340 540"/>
+<text class="sea-lbl" x="1180" y="120">솔내 바다</text>
+<g class="place"><circle cx="300" cy="230" r="13"/><text x="322" y="238">뒷산</text></g><g class="place"><circle cx="520" cy="330" r="13"/><text x="542" y="338">솔내초</text></g><g class="place"><circle cx="660" cy="410" r="13"/><text x="682" y="418">도서관</text></g><g class="place"><circle cx="820" cy="440" r="13"/><text x="842" y="448">시청</text></g><g class="place"><circle cx="930" cy="500" r="13"/><text x="952" y="508">솔내시장</text></g><g class="place"><circle cx="770" cy="575" r="13"/><text x="792" y="583">솔내역</text></g><g class="place here"><circle cx="1250" cy="650" r="13"/><text x="1272" y="658">항구</text></g><g class="place"><circle cx="1340" cy="540" r="13"/><text x="1362" y="548">바닷가 마을</text></g></svg></div><div class="mt-minimap" aria-hidden="true"><svg viewBox="0 0 1600 900"><path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/><rect class="view"/></svg></div>
+<p class="mt-kick"><b>장소</b> · 항구</p>
+<div class="mt-card" style="align-self:flex-start;max-width:640px"><h2>항구 마을</h2><p class="mt-lead">배가 드나드는 곳. 생선 가게와 얼음 공장이 모여 있습니다.</p>
+<p class="mt-lead" data-step="1" data-motion="rise" style="margin-top:14px">→ 이곳도 작은 중심지일까요?</p></div>
+<aside class="bm-notes"><p>찬반을 짧게 나눠 보게 합니다. 기준(오는 사람의 범위)을 다시 꺼냅니다.</p></aside>
+</section>
+<section class="bm-scene" id="practice" data-layout="activity" data-time="10">
+<div class="mt-map" data-cams="800,450,1"><svg viewBox="0 0 1600 900" aria-hidden="true">
+<path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/>
+<path class="hill" d="M220 200 C300 120 400 150 420 240 C430 300 300 330 240 290 Z"/>
+<path class="river" d="M330 260 C430 360 560 380 640 470 C720 560 900 620 1060 650 C1160 670 1220 700 1300 780"/>
+<path class="road" d="M520 330 L660 410 L820 440 L930 500 L1250 650"/><path class="road" d="M770 575 L820 440 L900 250"/><path class="road" d="M930 500 L1340 540"/>
+<text class="sea-lbl" x="1180" y="120">솔내 바다</text>
+<g class="place"><circle cx="300" cy="230" r="13"/><text x="322" y="238">뒷산</text></g><g class="place"><circle cx="520" cy="330" r="13"/><text x="542" y="338">솔내초</text></g><g class="place"><circle cx="660" cy="410" r="13"/><text x="682" y="418">도서관</text></g><g class="place"><circle cx="820" cy="440" r="13"/><text x="842" y="448">시청</text></g><g class="place"><circle cx="930" cy="500" r="13"/><text x="952" y="508">솔내시장</text></g><g class="place"><circle cx="770" cy="575" r="13"/><text x="792" y="583">솔내역</text></g><g class="place"><circle cx="1250" cy="650" r="13"/><text x="1272" y="658">항구</text></g><g class="place"><circle cx="1340" cy="540" r="13"/><text x="1362" y="548">바닷가 마을</text></g></svg></div><div class="mt-minimap" aria-hidden="true"><svg viewBox="0 0 1600 900"><path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/><rect class="view"/></svg></div>
+<p class="mt-kick"><b>실습</b> · 모둠 · 10분</p>
+<div class="mt-card" style="align-self:flex-start;max-width:700px"><h2>실습: 우리 고장 지도</h2>
+<ul class="mt-checks"><li>우리 고장의 관청 · 시장 · 역에 핀 꽂기</li><li>핀이 모인 곳에 점선 동그라미</li><li>그곳에 가는 까닭 두 가지 쓰기</li><li>바닷가 마을처럼 작은 중심지 하나 더 찾기</li></ul></div>
+<aside class="bm-notes"><p>모둠별로 고장 지도(인쇄본)와 스티커 핀을 나눠 줍니다.</p></aside>
+</section>
+<section class="bm-scene mt-night" id="hold" data-layout="pause" data-time="1">
+<div class="mt-map" data-cams="820,440,1.6"><svg viewBox="0 0 1600 900" aria-hidden="true">
+<path class="land" d="M180 140 C420 60 760 90 980 150 C1180 205 1380 250 1470 380 C1540 480 1500 640 1400 730 C1250 840 980 820 760 790 C520 760 300 760 200 650 C110 550 90 260 180 140 Z"/>
+<path class="hill" d="M220 200 C300 120 400 150 420 240 C430 300 300 330 240 290 Z"/>
+<path class="river" d="M330 260 C430 360 560 380 640 470 C720 560 900 620 1060 650 C1160 670 1220 700 1300 780"/>
+<path class="road" d="M520 330 L660 410 L820 440 L930 500 L1250 650"/><path class="road" d="M770 575 L820 440 L900 250"/><path class="road" d="M930 500 L1340 540"/>
+<text class="sea-lbl" x="1180" y="120">솔내 바다</text>
+<g class="place"><circle cx="300" cy="230" r="13"/><text x="322" y="238">뒷산</text></g><g class="place"><circle cx="520" cy="330" r="13"/><text x="542" y="338">솔내초</text></g><g class="place"><circle cx="660" cy="410" r="13"/><text x="682" y="418">도서관</text></g><g class="place"><circle cx="820" cy="440" r="13"/><text x="842" y="448">시청</text></g><g class="place"><circle cx="930" cy="500" r="13"/><text x="952" y="508">솔내시장</text></g><g class="place"><circle cx="770" cy="575" r="13"/><text x="792" y="583">솔내역</text></g><g class="place"><circle cx="1250" cy="650" r="13"/><text x="1272" y="658">항구</text></g><g class="place"><circle cx="1340" cy="540" r="13"/><text x="1362" y="548">바닷가 마을</text></g></svg></div>
+<p class="mt-kick"><b>멈춤</b> · 지도 내려놓기</p>
+<h2>잠깐 멈춤</h2>
+<p class="mt-lead" style="margin-inline:auto">핀을 내려놓고 앞을 봅니다</p>
+<aside class="bm-notes"><p>모둠 활동 중 전체 안내가 필요할 때.</p></aside>
+</section>
+</main>
+<script src="../../deck-runtime.js"></script>
+<script src="pack.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견본 · 겹쳐 보기 필름</title>
+<!-- BuckMoon pack sample: film-layer. Shadow lengths are example values. Copy the structure and the device, not this content. -->
+<link rel="stylesheet" href="../../deck-runtime.css">
+<link rel="stylesheet" href="pack.css">
+</head>
+<body>
+<main class="bm-deck fl" data-deck-id="buckmoon-pack-film-layer-sample">
+<section class="bm-scene" id="cover" data-layout="cover" data-time="1">
+<p class="fl-kick"><b>과학</b> · 그림자와 태양</p>
+<div class="fl-cover"><div><h1>하루 동안의<br>그림자</h1><p class="fl-sub">9시 · 12시 · 15시</p></div>
+<div class="fl-stack"><svg viewBox="0 0 800 500" aria-hidden="true">
+<rect class="pencil-f" x="60" y="70" width="680" height="380" rx="20"/>
+<rect class="pencil" x="60" y="70" width="680" height="380" rx="20" stroke-dasharray="10 8"/>
+<circle class="pencil" cx="400" cy="300" r="16" style="fill:#fff"/>
+<g transform="translate(700 120)"><path class="pencil" d="M0 26 L0 -26 M-8 -14 L0 -26 L8 -14"/><text x="-8" y="-34">N</text></g>
+<text x="80" y="438">W</text><text x="700" y="438">E</text><text x="424" y="340">막대</text></svg><div class="fl-film a"><span class="tab">9시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="128" y2="173"/><circle class="ink-f" cx="128" cy="173" r="9"/><text x="114.10766388900504" y="157.21452147779019" text-anchor="end">9시</text></svg></div><div class="fl-film b"><span class="tab">12시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="400" y2="190"/><circle class="ink-f" cx="400" cy="190" r="9"/><text x="414.0" y="174.0" text-anchor="start">12시</text></svg></div><div class="fl-film c"><span class="tab">15시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="638" y2="173"/><circle class="ink-f" cx="638" cy="173" r="9"/><text x="652.3958500719102" y="157.24267804780948" text-anchor="start">15시</text></svg></div></div></div>
+<aside class="bm-notes"><p>같은 자리의 막대 그림자를 시간마다 투명 필름에 그려 겹쳐 봅니다.</p></aside>
+</section>
+<section class="bm-scene fl-dark" id="how" data-layout="statement" data-time="2">
+<p class="fl-kick"><b>방법</b> · 겹쳐 보기</p>
+<h2>같은 자리, 다른 시간</h2>
+<div class="fl-chips" data-step="1" data-motion="rise"><span class="fl-a">9시</span><span class="fl-b">12시</span><span class="fl-c">15시</span></div>
+<aside class="bm-notes"><p>시간마다 필름 한 장, 색 한 가지. 바탕 종이는 그대로 둡니다.</p></aside>
+</section>
+<section class="bm-scene" id="shadow" data-layout="define" data-time="3">
+<p class="fl-kick"><b>용어</b> · 그림자의 방향</p>
+<div class="bm-cols"><div><h2>그림자의 방향</h2><p class="fl-lead" style="margin-top:28px">그림자는 해의 반대쪽으로 생깁니다.</p>
+<p class="fl-lead" data-step="1" data-motion="rise" style="margin-top:26px">아침 해는 동쪽 → 그림자는 <b class="fl-a">서쪽</b></p></div>
+<div class="fl-stack"><svg viewBox="0 0 800 500" aria-hidden="true">
+<rect class="pencil-f" x="60" y="70" width="680" height="380" rx="20"/>
+<rect class="pencil" x="60" y="70" width="680" height="380" rx="20" stroke-dasharray="10 8"/>
+<circle class="pencil" cx="400" cy="300" r="16" style="fill:#fff"/>
+<g transform="translate(700 120)"><path class="pencil" d="M0 26 L0 -26 M-8 -14 L0 -26 L8 -14"/><text x="-8" y="-34">N</text></g>
+<text x="80" y="438">W</text><text x="700" y="438">E</text><text x="424" y="340">막대</text></svg><div class="fl-film a" data-step="1" data-motion="lay"><span class="tab">9시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="128" y2="173"/><circle class="ink-f" cx="128" cy="173" r="9"/><text x="114.10766388900504" y="157.21452147779019" text-anchor="end">9시</text></svg></div></div></div>
+<aside class="bm-notes"><p data-at="1">필름이 올라옵니다. 해가 어느 쪽에 있었는지 거꾸로 맞혀 보게 하기.</p></aside>
+</section>
+<section class="bm-scene" id="lay" data-layout="sequence" data-time="5">
+<p class="fl-kick"><b>겹치기</b> · 한 장씩</p>
+<div class="fl-seq"><div><h2>필름 겹치기</h2>
+<ol class="fl-steps"><li class="fl-a" data-focus="1">9시 필름</li><li class="fl-b" data-focus="2">12시 필름</li><li class="fl-c" data-focus="3">15시 필름</li></ol></div>
+<div class="fl-stack"><svg viewBox="0 0 800 500" aria-hidden="true">
+<rect class="pencil-f" x="60" y="70" width="680" height="380" rx="20"/>
+<rect class="pencil" x="60" y="70" width="680" height="380" rx="20" stroke-dasharray="10 8"/>
+<circle class="pencil" cx="400" cy="300" r="16" style="fill:#fff"/>
+<g transform="translate(700 120)"><path class="pencil" d="M0 26 L0 -26 M-8 -14 L0 -26 L8 -14"/><text x="-8" y="-34">N</text></g>
+<text x="80" y="438">W</text><text x="700" y="438">E</text><text x="424" y="340">막대</text></svg><div class="fl-film a" data-step="1" data-motion="lay"><span class="tab">9시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="128" y2="173"/><circle class="ink-f" cx="128" cy="173" r="9"/><text x="114.10766388900504" y="157.21452147779019" text-anchor="end">9시</text></svg></div><div class="fl-film b" data-step="2" data-motion="lay"><span class="tab">12시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="400" y2="190"/><circle class="ink-f" cx="400" cy="190" r="9"/><text x="414.0" y="174.0" text-anchor="start">12시</text></svg></div><div class="fl-film c" data-step="3" data-motion="lay"><span class="tab">15시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="638" y2="173"/><circle class="ink-f" cx="638" cy="173" r="9"/><text x="652.3958500719102" y="157.24267804780948" text-anchor="start">15시</text></svg></div></div></div>
+<aside class="bm-notes"><p>→ 한 번에 필름 한 장. 올리기 전에 "다음 그림자는 어디쯤?" 먼저 묻습니다.</p><p data-at="3">세 장이 겹치면 그림자가 서 → 북 → 동으로 돈 것이 보입니다.</p></aside>
+</section>
+<section class="bm-scene" id="ab" data-layout="compare" data-time="3">
+<p class="fl-kick"><b>비교</b> · 아침 · 오후</p>
+<h2>아침과 오후</h2>
+<div class="bm-cols">
+  <div><div class="fl-colhead fl-a">9시</div><div class="fl-stack"><svg viewBox="0 0 800 500" aria-hidden="true">
+<rect class="pencil-f" x="60" y="70" width="680" height="380" rx="20"/>
+<rect class="pencil" x="60" y="70" width="680" height="380" rx="20" stroke-dasharray="10 8"/>
+<circle class="pencil" cx="400" cy="300" r="16" style="fill:#fff"/>
+<g transform="translate(700 120)"><path class="pencil" d="M0 26 L0 -26 M-8 -14 L0 -26 L8 -14"/><text x="-8" y="-34">N</text></g>
+<text x="80" y="438">W</text><text x="700" y="438">E</text><text x="424" y="340">막대</text></svg><div class="fl-film a"><span class="tab">9시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="128" y2="173"/><circle class="ink-f" cx="128" cy="173" r="9"/><text x="114.10766388900504" y="157.21452147779019" text-anchor="end">9시</text></svg></div></div></div>
+  <div data-step="1" data-motion="rise"><div class="fl-colhead fl-c">15시</div><div class="fl-stack"><svg viewBox="0 0 800 500" aria-hidden="true">
+<rect class="pencil-f" x="60" y="70" width="680" height="380" rx="20"/>
+<rect class="pencil" x="60" y="70" width="680" height="380" rx="20" stroke-dasharray="10 8"/>
+<circle class="pencil" cx="400" cy="300" r="16" style="fill:#fff"/>
+<g transform="translate(700 120)"><path class="pencil" d="M0 26 L0 -26 M-8 -14 L0 -26 L8 -14"/><text x="-8" y="-34">N</text></g>
+<text x="80" y="438">W</text><text x="700" y="438">E</text><text x="424" y="340">막대</text></svg><div class="fl-film c"><span class="tab">15시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="638" y2="173"/><circle class="ink-f" cx="638" cy="173" r="9"/><text x="652.3958500719102" y="157.24267804780948" text-anchor="start">15시</text></svg></div></div></div>
+</div>
+<aside class="bm-notes"><p>방향은 반대, 길이는 비슷합니다. 해의 높이가 비슷하기 때문입니다.</p></aside>
+</section>
+<section class="bm-scene" id="len" data-layout="number" data-time="2">
+<p class="fl-kick"><b>숫자</b> · 그림자 길이 (막대 1 m)</p>
+<div class="fl-num"><p class="bm-big">0.6<small>m</small></p>
+<div class="fl-bars">
+  <div class="fl-bar fl-a" data-step="1" data-motion="rise"><span>9시</span><i style="--w:100%"></i><b>1.6 m</b></div>
+  <div class="fl-bar fl-b"><span>12시</span><i style="--w:37%"></i><b>0.6 m</b></div>
+  <div class="fl-bar fl-c" data-step="1" data-motion="rise"><span>15시</span><i style="--w:88%"></i><b>1.4 m</b></div>
+</div></div>
+<aside class="bm-notes"><p>견본용 예시 값입니다. 실제로 잰 값으로 바꿉니다.</p><p>한낮 그림자가 가장 짧습니다. 해가 가장 높이 떠 있기 때문입니다.</p></aside>
+</section>
+<section class="bm-scene" id="noon" data-layout="evidence" data-time="4">
+<p class="fl-kick"><b>근거</b> · 한낮 그림자</p>
+<div class="bm-cols"><div class="fl-stack"><svg viewBox="0 0 800 500" aria-hidden="true">
+<rect class="pencil-f" x="60" y="70" width="680" height="380" rx="20"/>
+<rect class="pencil" x="60" y="70" width="680" height="380" rx="20" stroke-dasharray="10 8"/>
+<circle class="pencil" cx="400" cy="300" r="16" style="fill:#fff"/>
+<g transform="translate(700 120)"><path class="pencil" d="M0 26 L0 -26 M-8 -14 L0 -26 L8 -14"/><text x="-8" y="-34">N</text></g>
+<text x="80" y="438">W</text><text x="700" y="438">E</text><text x="424" y="340">막대</text></svg><div class="fl-film a" data-step-out="1"><span class="tab">9시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="128" y2="173"/><circle class="ink-f" cx="128" cy="173" r="9"/><text x="114.10766388900504" y="157.21452147779019" text-anchor="end">9시</text></svg></div><div class="fl-film b"><span class="tab">12시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="400" y2="190"/><circle class="ink-f" cx="400" cy="190" r="9"/><text x="414.0" y="174.0" text-anchor="start">12시</text></svg></div><div class="fl-film c" data-step-out="1"><span class="tab">15시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="638" y2="173"/><circle class="ink-f" cx="638" cy="173" r="9"/><text x="652.3958500719102" y="157.24267804780948" text-anchor="start">15시</text></svg></div></div>
+<dl class="fl-read"><div><dt>보이는 것</dt><dd>12시 그림자가 가장 짧고 북쪽을 향한다</dd></div>
+<div data-step="1" data-motion="rise"><dt>필름 걷기</dt><dd>9시 · 15시 필름을 걷어 12시만 남긴다</dd></div>
+<div data-step="2" data-motion="rise"><dt>까닭</dt><dd>한낮에 해가 남쪽 하늘 가장 높은 곳에 있다</dd></div></dl></div>
+<aside class="bm-notes"><p data-at="1">필름을 걷어 내면 한 장만 따로 볼 수 있습니다.</p></aside>
+</section>
+<section class="bm-scene" id="guess" data-layout="split" data-time="3">
+<p class="fl-kick"><b>예상</b> · 17시</p>
+<div class="bm-cols"><div><h2>17시 그림자</h2><p class="fl-lead" style="margin-top:26px">필름을 올리기 전에 예상해 봅니다: 방향은? 길이는?</p></div>
+<div class="fl-stack"><svg viewBox="0 0 800 500" aria-hidden="true">
+<rect class="pencil-f" x="60" y="70" width="680" height="380" rx="20"/>
+<rect class="pencil" x="60" y="70" width="680" height="380" rx="20" stroke-dasharray="10 8"/>
+<circle class="pencil" cx="400" cy="300" r="16" style="fill:#fff"/>
+<g transform="translate(700 120)"><path class="pencil" d="M0 26 L0 -26 M-8 -14 L0 -26 L8 -14"/><text x="-8" y="-34">N</text></g>
+<text x="80" y="438">W</text><text x="700" y="438">E</text><text x="424" y="340">막대</text></svg><div class="fl-film a"><span class="tab">9시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="128" y2="173"/><circle class="ink-f" cx="128" cy="173" r="9"/><text x="114.10766388900504" y="157.21452147779019" text-anchor="end">9시</text></svg></div><div class="fl-film b"><span class="tab">12시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="400" y2="190"/><circle class="ink-f" cx="400" cy="190" r="9"/><text x="414.0" y="174.0" text-anchor="start">12시</text></svg></div><div class="fl-film c"><span class="tab">15시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="638" y2="173"/><circle class="ink-f" cx="638" cy="173" r="9"/><text x="652.3958500719102" y="157.24267804780948" text-anchor="start">15시</text></svg></div><div class="fl-film" data-step="1" data-motion="lay" style="--fl-ink-c:#7a4fc4;--fl-i:3"><span class="tab">17시</span><svg viewBox="0 0 800 500" aria-hidden="true"><line class="ink" x1="400" y1="300" x2="726" y2="203" stroke-dasharray="4 18"/><text x="560" y="275">17시 (예상)</text></svg></div></div></div>
+<aside class="bm-notes"><p>점선 필름은 예상입니다. 실제로 재면 같은 자리에 실선 필름을 하나 더 올립니다.</p></aside>
+</section>
+<section class="bm-scene" id="practice" data-layout="activity" data-time="10">
+<p class="fl-kick"><b>실습</b> · 모둠 · 하루 세 번</p>
+<div class="bm-cols"><div><h2>실습: 그림자 필름</h2><div style="margin-top:26px"><div class="fl-stack"><svg viewBox="0 0 800 500" aria-hidden="true">
+<rect class="pencil-f" x="60" y="70" width="680" height="380" rx="20"/>
+<rect class="pencil" x="60" y="70" width="680" height="380" rx="20" stroke-dasharray="10 8"/>
+<circle class="pencil" cx="400" cy="300" r="16" style="fill:#fff"/>
+<g transform="translate(700 120)"><path class="pencil" d="M0 26 L0 -26 M-8 -14 L0 -26 L8 -14"/><text x="-8" y="-34">N</text></g>
+<text x="80" y="438">W</text><text x="700" y="438">E</text><text x="424" y="340">막대</text></svg></div></div></div>
+<ul class="fl-checks"><li>막대 자리를 바탕 종이에 표시</li><li>시간마다 필름 한 장, 색 한 가지</li><li>그림자 끝에 점, 막대까지 선</li><li>세 장을 겹쳐 방향과 길이 비교</li></ul></div>
+<aside class="bm-notes"><p>OHP 필름 3장과 네임펜 3색, 바탕 종이 1장을 모둠마다 나눠 줍니다. 필름 위 두 점(핀)을 맞춰야 겹쳐집니다.</p></aside>
+</section>
+<section class="bm-scene fl-dark" id="hold" data-layout="pause" data-time="1">
+<p class="fl-kick"><b>멈춤</b> · 필름 내려놓기</p>
+<h2>잠깐 멈춤</h2>
+<p class="fl-lead" style="margin-inline:auto">필름을 바탕 종이 위에 내려놓고 앞을 봅니다</p>
+<aside class="bm-notes"><p>측정 사이 쉬는 시간 안내.</p></aside>
+</section>
+</main>
+<script src="../../deck-runtime.js"></script>
+</body>
+</html>

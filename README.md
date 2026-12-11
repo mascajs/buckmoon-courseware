@@ -48,7 +48,7 @@ buckmoon-courseware/
 ├── assets/html-deck/
 │   ├── deck-runtime.css
 │   ├── deck-runtime.js
-│   └── packs/               code-follow · ai-chat · lab-note (PACK.md · pack.css · [pack.js] · sample.html)
+│   └── packs/               code-follow · ai-chat · lab-note · proof-mark · map-tour · film-layer (PACK.md · pack.css · [pack.js] · sample.html)
 ├── scripts/
 │   ├── experience.mjs
 │   └── inline-deck.mjs
@@ -181,7 +181,7 @@ buckmoon-courseware/
 ├── assets/html-deck/
 │   ├── deck-runtime.css
 │   ├── deck-runtime.js
-│   └── packs/               code-follow · ai-chat · lab-note (PACK.md · pack.css · [pack.js] · sample.html)
+│   └── packs/               code-follow · ai-chat · lab-note · proof-mark · map-tour · film-layer (PACK.md · pack.css · [pack.js] · sample.html)
 ├── scripts/
 │   ├── experience.mjs
 │   └── inline-deck.mjs

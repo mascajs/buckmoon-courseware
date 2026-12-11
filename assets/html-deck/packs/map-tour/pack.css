@@ -1,0 +1,115 @@
+/* BuckMoon pack · 지도 탐험 (map-tour)
+   Device: one big map is the whole deck. Every scene is a camera position on the same
+   map: zoomed out for the overview, zoomed in on one place for detail, panned along a
+   route. Pins and routes appear in order. Students always know where they are.
+   Load after deck-runtime.css. Change colors and fonts only through the tokens below. */
+:root {
+  --mt-sea: #cfe3e8;
+  --mt-land: #f3eee2;
+  --mt-land-2: #e7dfcb;      /* hills, second land tone */
+  --mt-coast: #9db7b4;
+  --mt-ink: #1f2a2c;
+  --mt-ink-2: #4b5759;
+  --mt-ink-3: #7f8b8c;
+  --mt-night: #14262b;       /* statement and pause scenes */
+  --mt-on-night: #eaf1f1;
+  /* meanings — keep these roles when re-coloring */
+  --mt-here: #e2462c;        /* where we are now (pin, ring) */
+  --mt-route: #1f6fb5;       /* the route travelled */
+  --mt-been: #263235;        /* places already visited */
+  --mt-zone: rgba(240,170,40,.28); /* the area being compared */
+  --mt-font-title: "Paperlogy", "Pretendard", "Malgun Gothic", sans-serif;
+  --mt-font-body: "Paperlogy", "Pretendard", "Malgun Gothic", sans-serif;
+  --mt-font-mono: "D2Coding", "Consolas", "Paperlogy", "Malgun Gothic", monospace;
+
+  --bm-paper: var(--mt-land);
+  --bm-ink: var(--mt-ink);
+  --bm-muted: var(--mt-ink-2);
+  --bm-accent: var(--mt-here);
+  --bm-rule: var(--mt-coast);
+  --bm-backdrop: #0d1a1d;
+  --bm-font-body: var(--mt-font-body);
+  --bm-font-title: var(--mt-font-title);
+  --bm-title-size: 76px;
+  --bm-body-size: 32px;
+  --bm-pad-x: 128px;
+  --bm-pad-y: 120px;
+}
+.mt .bm-scene { background: var(--mt-sea); }
+.mt .bm-scene.mt-night { background: var(--mt-night); color: var(--mt-on-night); }
+.mt .bm-scene h1, .mt .bm-scene h2 { letter-spacing: -0.035em; font-weight: 700; }
+
+/* the map fills the scene; the camera is set per scene with --mt-x, --mt-y (map units 0..1600 x 0..900) and --mt-z */
+.mt-map { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.mt-map svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+  transform: translate(calc(960px - var(--mt-x, 800) * 1.2px * var(--mt-z, 1)), calc(540px - var(--mt-y, 450) * 1.2px * var(--mt-z, 1))) scale(var(--mt-z, 1));
+  transition: transform 900ms cubic-bezier(.45,.05,.25,1); }
+.mt-map .land { fill: var(--mt-land); stroke: var(--mt-coast); stroke-width: 3; }
+.mt-map .hill { fill: var(--mt-land-2); }
+.mt-map .river { fill: none; stroke: #a8cdd6; stroke-width: 6; stroke-linecap: round; }
+.mt-map .road { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; }
+.mt-map .route { fill: none; stroke: var(--mt-route); stroke-width: 7; stroke-linecap: round; }
+.mt-map .zone { fill: var(--mt-zone); stroke: #e09a1e; stroke-width: 3; stroke-dasharray: 10 8; }
+.mt-map .place circle { fill: #fff; stroke: var(--mt-been); stroke-width: 4; }
+.mt-map .place text { font: 700 24px var(--mt-font-body); fill: var(--mt-ink); paint-order: stroke; stroke: var(--mt-land); stroke-width: 6px; }
+.mt-map .place.here circle { fill: var(--mt-here); stroke: #fff; stroke-width: 5; }
+.mt-map .place.here text { fill: var(--mt-here); }
+.mt-map .lbl { font: 500 20px var(--mt-font-mono); fill: var(--mt-ink-3); letter-spacing: .3em; }
+.mt-map .sea-lbl { font: 500 26px var(--mt-font-mono); fill: #6f9aa2; letter-spacing: .4em; }
+
+/* content sits on a card over the map */
+.mt .bm-scene > :not(.mt-map):not(.bm-notes):not(.mt-kick):not(.mt-minimap) { position: relative; z-index: 1; }
+.mt-card { background: rgba(255,253,247,.94); padding: 44px 52px; box-shadow: 0 20px 50px rgba(20,38,43,.16); max-width: 760px; }
+.mt-card h2 { margin: 0; }
+.mt-card .mt-lead { margin-top: 20px; }
+.mt-kick { position: absolute; left: var(--bm-pad-x); top: 56px; z-index: 2; font: 500 22px/1 var(--mt-font-mono); color: var(--mt-ink-2); background: rgba(255,253,247,.85); padding: 10px 14px; }
+.mt-kick b { color: var(--mt-here); font-weight: 600; }
+.mt-night .mt-kick { background: none; color: rgba(234,241,241,.55); }
+.mt-lead { font-size: 30px; line-height: 1.55; color: var(--mt-ink-2); max-width: 24em; }
+.mt-night .mt-lead { color: rgba(234,241,241,.72); }
+.mt-coord { font: 500 20px/1 var(--mt-font-mono); color: var(--mt-ink-3); margin-top: 22px; }
+.mt-minimap { position: absolute; right: 56px; bottom: 56px; z-index: 2; width: 240px; height: 135px; background: var(--mt-sea); border: 3px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,.15); overflow: hidden; }
+.mt-minimap svg { width: 100%; height: 100%; }
+.mt-minimap .land { fill: var(--mt-land); }
+.mt-minimap .view { fill: none; stroke: var(--mt-here); stroke-width: 10; }
+
+/* ---------- layouts ---------- */
+.mt [data-layout="cover"] { align-items: flex-start; }
+.mt [data-layout="cover"] h1 { font-size: 124px; line-height: 1.06; margin: 0; }
+.mt-sub { margin-top: 28px; font: 500 28px/1.4 var(--mt-font-mono); color: var(--mt-ink-2); }
+.mt [data-layout="statement"].mt-night h2 { --bm-title-size: 100px; color: var(--mt-on-night); max-width: none; }
+.mt [data-layout="statement"].mt-night .mt-map { opacity: .18; }
+.mt [data-layout="define"], .mt [data-layout="evidence"], .mt [data-layout="number"] { align-items: flex-start; }
+.mt [data-layout="split"], .mt [data-layout="activity"] { align-items: flex-end; }
+.mt-stops { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 14px; font-size: 28px; color: var(--mt-ink-3); }
+.mt-stops b { color: var(--mt-route); font: 700 22px/1 var(--mt-font-mono); margin-right: 12px; }
+.mt-stops .is-focus { color: var(--mt-ink); }
+.mt [data-layout="compare"] .mt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.mt-pair > div { background: rgba(255,253,247,.94); padding: 32px 36px; border-top: 8px solid #e09a1e; }
+.mt-pair > div + div { border-top-color: var(--mt-route); }
+.mt-pair dt { font: 600 22px/1 var(--mt-font-mono); color: var(--mt-ink-3); margin-top: 16px; }
+.mt-pair dd { margin: 6px 0 0; font-size: 30px; }
+.mt [data-layout="number"] .bm-big { font: 700 300px/0.85 var(--mt-font-title); letter-spacing: -0.06em; color: var(--mt-route); margin: 0; }
+.mt [data-layout="number"] .bm-big small { font-size: .3em; color: var(--mt-ink); margin-left: 12px; }
+.mt-read { display: grid; gap: 22px; margin: 22px 0 0; }
+.mt-read dt { font: 600 22px/1 var(--mt-font-mono); color: var(--mt-ink-3); margin-bottom: 8px; }
+.mt-read dd { margin: 0; font-size: 30px; line-height: 1.45; }
+.mt-checks { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; font-size: 28px; }
+.mt-checks li::before { content: ""; display: inline-block; width: 24px; height: 24px; margin-right: 14px; vertical-align: -3px; border: 3px solid var(--mt-ink); }
+.mt [data-layout="pause"].mt-night h2 { color: var(--mt-on-night); --bm-title-size: 92px; }
+.mt [data-layout="pause"].mt-night .mt-map { opacity: .18; }
+
+@media (prefers-reduced-motion: reduce) { .mt-map svg { transition: none; } }
+
+/* pins, labels and lines keep their screen size at any zoom */
+.mt-map svg :is(path, circle):not(.route) { vector-effect: non-scaling-stroke; }
+.mt-map .route { stroke-width: calc(7px / var(--mt-z, 1)); }
+.mt-map .place circle { r: calc(13px / var(--mt-z, 1)); }
+.mt-map .place text { font-size: calc(24px / var(--mt-z, 1)); stroke-width: calc(6px / var(--mt-z, 1)); }
+.mt-map .sea-lbl { font-size: calc(26px / var(--mt-z, 1)); }
+.mt-night .mt-map .place, .mt-night .mt-map .sea-lbl { display: none; }
+.mt [data-layout="compare"] .mt-pair { position: absolute !important; left: var(--bm-pad-x); bottom: 90px; width: 980px; }
+.mt-map .place.here circle { r: calc(17px / var(--mt-z, 1)); }
+.mt-pair > div { background: #fffdf7; }
+/* the map never dims while a step list is focusing */
+html.bm-js .mt .bm-scene.is-focusing .mt-map [data-step].is-shown { opacity: 1; }
