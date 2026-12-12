@@ -49,7 +49,6 @@ A pack is one teaching device carried through the whole deck, with every layout 
 | `ai-chat` AI 대화 | one chat window: a request goes in, the answer comes back, the revised request (added words lit, cut words struck) changes the answer | AI-assisted lesson prep, prompt writing, reviewing AI output, teacher training |
 | `lab-note` 실험 노트 | measuring plate: the teacher drags a slider and the chart and drawing redraw on the spot; orange = the value changed now, cyan = the reference | variable-control experiments, proportion and functions, measurement and graphs |
 | `proof-mark` 첨삭 교정지 | manuscript under a red pen: one correction mark per advance (strike, insert, ring, margin note) | sentence revision, spelling, writing assessment, peer feedback |
-| `map-tour` 지도 탐험 | one map is the whole deck; each scene is a camera position that flies on from the last, with a minimap | local community, geography, historical routes, field-trip planning |
 | `film-layer` 겹쳐 보기 필름 | clear films laid over a pencil base, one condition and one ink per film, lifted off again | change over time, before/after, layered comparisons |
 
 - A supplied design file (e.g. a DESIGN.md from getdesign.md) changes only the pack's color and font tokens. Keep the device, the layouts, and the meaning of each color role.
